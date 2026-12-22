@@ -6,8 +6,16 @@ const dib = (r, o) => r.barca ? window.capasSVG(r.barca, o && o.upto != null ? o
 const nombres = r => r.barca ? r.pasos.map(x => x[0]) : r.g.split('').map(k => PIEZAS[k][0]);
 const FIN = 'Un hilo de aceite de oliva virgen extra y de un solo bocado.';
 const eur = n => n.toFixed(2).replace('.', ',') + ' €';
+const LL = id => LLEVA[id].split(' ');
+// Ingredientes del buscador, del más usado al menos. Se agrupan por nombre corto (Pan, Queso…)
+const corto = i => ING[i].b;
+const FILTRO = Object.keys(ING).filter(i => ING[i].f !== 0)
+  .map(i => ({ i, b: corto(i), c: RECETAS.filter(r => LL(r.id).some(x => corto(x) === corto(i))).length }))
+  .filter(x => x.c).sort((a, b) => b.c - a.c);
+let filtro = [];
+const cumple = r => filtro.every(b => LL(r.id).some(x => corto(x) === b));
+const icono = i => ING[i].k ? window.piezaSVG(ING[i].k) : `<span>${ING[i].e}</span>`;
 const top = (t, back = '#/') => `<div class="top"><a class="back" href="${back}" aria-label="Volver">‹</a><b>${t}</b></div>`;
-const TAG = { imp: 'Imprescindible', rec: 'Recomendado', opt: 'Opcional' };
 
 // Guardado de la lista de la compra en el móvil
 const store = {
@@ -39,7 +47,7 @@ const V = {
       <div class="tiles">
         <a class="tile big" href="#/receta/clasica"><div class="draw">${draw('opapo')}</div><div><b>Haz una gilda</b><br><span>La clásica, paso a paso</span></div></a>
         <a class="tile" href="#/recetas"><div class="ic">📖</div><div><b>Recetas</b><br><span>${RECETAS.length} gildas, ${RECETAS.filter(r => r.chef).length} de chefs</span></div></a>
-        <a class="tile" href="#/compra/carrefour"><div class="ic">🛒</div><div><b>Lista de compra</b><br><span>Carrefour o Mercadona</span></div></a>
+        <a class="tile" href="#/compra"><div class="ic">🛒</div><div><b>Lista de compra</b><br><span>Elige gildas y sal a comprar</span></div></a>
         <a class="tile" href="#/inventa"><div class="ic">✨</div><div><b>Inventa la tuya</b><br><span>Gilda IBS</span></div></a>
         <a class="tile" href="#/trucos"><div class="ic">✅</div><div><b>Trucos</b><br><span>Y errores típicos</span></div></a>
         <a class="tile" href="#/acompana"><div class="ic">🍺</div><div><b>Para beber y picar</b><br><span>Cerveza, txakoli, patatas</span></div></a>
@@ -51,31 +59,39 @@ const V = {
 
   recetas() {
     const fila = r => `
-      <a class="card rec" href="#/receta/${r.id}">
+      <a class="card rec" data-r="${r.id}" href="#/receta/${r.id}">
         ${r.foto ? `<img src="${img(r.foto)}" alt="" loading="lazy">` : `<div class="ph" style="padding:4px;">${dib(r)}</div>`}
         <div><div><span class="num">${r.n}</span><b>${r.nombre}</b></div>
         ${r.chef ? `<div class="small">${r.chef}</div>` : ''}
         <span class="pill">${r.tag}</span><div class="draw">${dib(r)}</div></div>
       </a>`;
-    return top('Recetas') + `<div class="wrap">
+    return top('Recetas') + `
+    <div class="fil"><div class="filbar">${FILTRO.map(x => `<button data-f="${x.b}"><i>${icono(x.i)}</i>${x.b}</button>`).join('')}</div></div>
+    <div class="wrap" style="padding-top:10px;">
+      <p class="small" id="filinfo" style="margin:0 0 10px;"></p>
       ${RECETAS.filter(r => !r.chef).map(fila).join('')}
-      <h2 style="margin:26px 0 4px;">De grandes chefs</h2>
-      <p class="small" style="margin-top:0;">Con estrellas Michelin (★), premiadas o de cocineros conocidos. Todas se pueden hacer en casa.</p>
+      <h2 id="hchef" style="margin:26px 0 4px;">De grandes chefs</h2>
+      <p class="small" id="pchef" style="margin-top:0;">Con estrellas Michelin (★), premiadas o de cocineros conocidos. Todas se pueden hacer en casa.</p>
       ${RECETAS.filter(r => r.chef).map(fila).join('')}
-      <div class="card"><h3>Y tres para probar fuera</h3>${CURIOSIDADES.map(([n, s]) => `<p style="margin:.5em 0;"><b>${n}</b><br><span class="small">${s}</span></p>`).join('')}</div>
+      <div class="card" id="fuera"><h3>Y tres para probar fuera</h3>${CURIOSIDADES.map(([n, s]) => `<p style="margin:.5em 0;"><b>${n}</b><br><span class="small">${s}</span></p>`).join('')}</div>
     </div>`;
   },
 
   receta(id) {
     const r = RECETAS.find(x => x.id === id); if (!r) return V.home();
+    const ch = CHEF[id] || {};
     const back = id === 'clasica' ? '#/' : '#/recetas';
     return top(r.nombre, back) + `<div class="wrap">
       ${r.foto ? `<img class="photo" src="${img(r.foto)}" alt="">` : ''}
       <div class="bigdraw" style="margin-top:12px;">${dib(r)}</div>
       <div class="seq">${nombres(r).map(n => `<i>${n}</i>`).join('')}</div>
-      ${r.chef ? `<p style="margin-bottom:0;"><b>${r.chef}</b> <span class="pill">${r.tag}</span></p>` : ''}
+      ${r.chef ? `<div class="chef">${ch.foto ? `<img src="${ch.foto}" alt="${r.chef}">` : '<span>🧑‍🍳</span>'}<div><b>${r.chef}</b><br><span class="pill">${r.tag}</span></div>
+        ${ch.ig ? `<a href="https://www.instagram.com/${ch.ig}/" target="_blank" rel="noopener">Instagram${ch.de ? `<br><small>${ch.de}</small>` : ''}</a>` : ''}</div>` : ''}
       <p>${r.desc}</p>
       <div class="card"><h3>Necesitas (para ${r.para || 1})</h3><ul class="ing">${r.ing.map(i => `<li>${i}</li>`).join('')}</ul></div>
+      ${ch.yt ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${ch.yt}" title="${ch.pie}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="small">${ch.pie}</p>` : ''}
+      ${ch.post ? `<div class="vid ig"><iframe src="https://www.instagram.com/${ch.post}/embed/" title="${ch.pie}" loading="lazy" allowfullscreen></iframe></div><p class="small">${ch.pie} <a href="https://www.instagram.com/${ch.post}/" target="_blank" rel="noopener" style="text-decoration:underline;">Abrir en Instagram</a></p>` : ''}
+      ${ch.ver ? `<a class="btn light" style="margin-bottom:14px;" href="${ch.verUrl || r.url}" target="_blank" rel="noopener">${ch.verUrl ? '▶️' : '📷'} ${ch.ver}</a>` : ''}
       <div class="tip">💡 ${r.truco}</div>
       ${r.origen ? `<p class="small">${r.origen} <a href="${r.url}" target="_blank" rel="noopener" style="text-decoration:underline;">Ver fuente</a></p>` : ''}
     </div>
@@ -101,33 +117,48 @@ const V = {
     </div>`;
   },
 
+  // Paso 1: elegir gildas. Paso 2: la lista de cada súper
   compra(tienda) {
-    const T = COMPRA[tienda] || COMPRA.carrefour; tienda = COMPRA[tienda] ? tienda : 'carrefour';
-    const done = store.get('compra_' + tienda);
-    let total = 0, extra = 0;
-    const row = it => {
-      if (it.sec) return `<div class="sec">${it.sec}</div>`;
-      if (it.extra) extra += it.p; else total += it.p;
-      return `<div class="item ${done[it.id] ? 'done' : ''}" data-id="${it.id}">
+    const sel = store.get('gildas_sel'), eleg = RECETAS.filter(r => sel[r.id]);
+    if (!tienda || !eleg.length) {
+      return top('Lista de la compra') + `<div class="wrap">
+        <h2>¿Qué gildas quieres hacer?</h2>
+        <div class="choice"><button data-pick="todas">Todas</button><button data-pick="chefs">Las de chefs</button><button data-pick="ninguna">Ninguna</button></div>
+        <div class="picks">${RECETAS.map(r => `<button class="pick ${sel[r.id] ? 'on' : ''}" data-pick="${r.id}"><div>${dib(r)}</div><span>${r.nombre}</span></button>`).join('')}</div>
+      </div>
+      <div class="nav2"><a class="btn ${eleg.length ? '' : 'off'}" id="verlista" href="#/compra/carrefour">Ver mi lista (${eleg.length}) ›</a></div>`;
+    }
+    const c = tienda === 'mercadona' ? 'm' : 'c'; tienda = c === 'm' ? 'mercadona' : 'carrefour';
+    const nom = c === 'm' ? 'Mercadona' : 'Carrefour', otra = c === 'm' ? 'c' : 'm', onom = c === 'm' ? 'Carrefour' : 'Mercadona';
+    const done = store.get('compra_' + tienda), mapa = {};
+    eleg.forEach(r => LL(r.id).forEach(i => (mapa[i] = mapa[i] || []).push(r.nombre)));
+    const todos = Object.keys(ING).filter(i => mapa[i]);
+    const row = i => {
+      const x = ING[i], t = x[c], para = mapa[i];
+      return `<div class="item ${done[i] ? 'done' : ''}" data-id="${i}">
         <div class="chk">✓</div>
-        <div class="pimg">${it.img ? `<img class="${it.frame ? 'frame' : ''}" src="${img(it.img)}" alt="" loading="lazy">` : '<span style="font-size:2rem;">🧺</span>'}</div>
-        <div><div class="nm">${it.n}</div><div class="mk">${it.m}</div>
-        <div class="al">${it.alt || ''}</div>
-        <div style="margin-top:4px;"><span class="pr">≈ ${eur(it.p)}</span> ${it.t ? `<span class="pill t-${it.t}">${TAG[it.t]}</span>` : ''}</div></div>
+        <div class="pimg">${t.img ? `<img class="${t.frame ? 'frame' : ''}" src="${img(t.img)}" alt="" loading="lazy">` : `<div class="ico">${icono(i)}</div>`}</div>
+        <div><div class="nm">${x.n}</div>${t.no ? '' : `<div class="mk">${t.m}</div>`}
+        <div class="al">${t.alt || ''}</div>
+        ${(t.no || t.duda) && x.otro ? `<div class="al"><b>${t.no ? 'Dónde' : 'Si no'}:</b> ${x.otro}</div>` : ''}
+        ${t.p ? `<span class="pr">≈ ${eur(t.p)}</span>` : ''}
+        ${para ? `<div class="al">Para: ${para.length > 3 ? para.length + ' de tus gildas' : para.join(', ')}</div>` : ''}</div>
       </div>`;
     };
-    const lista = T.items.map(row).join('');
-    const fuera = COMPRA.fuera.map(row).join('');
-    return top('Lista de la compra') + `<div class="wrap">
-      <div class="tabs"><a href="#/compra/carrefour" class="${tienda === 'carrefour' ? 'on' : ''}">Carrefour</a><a href="#/compra/mercadona" class="${tienda === 'mercadona' ? 'on' : ''}">Mercadona</a></div>
-      <p class="small">Toca un producto para tacharlo. Se queda guardado en este móvil. Precios orientativos (dic. 2026).</p>
-      ${lista}
-      <div class="sec">Fuera del súper</div>${fuera}
-      <div class="total"><span>Kit básico</span><span>≈ ${eur(total)}</span></div>
-      <p class="small" style="text-align:right;">Extras para picar: ≈ ${eur(extra)} más</p>
-      <div class="card"><h3>¿Quieres hacer las variantes?</h3>
-        ${COMPRA.variantes.map(v => `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--linea);"><span>${v.n}</span><span class="small">${v.para}</span></div>`).join('')}
-      </div>
+    const si = todos.filter(i => !ING[i][c].no && !ING[i][c].duda), duda = todos.filter(i => ING[i][c].duda), no = todos.filter(i => ING[i][c].no);
+    const nada = no.filter(i => ING[i][otra].no), alli = no.filter(i => !ING[i][otra].no);
+    const extra = PICAR.split(' ').filter(i => !mapa[i]);
+    const total = si.concat(duda).reduce((s, i) => s + (ING[i][c].p || 0), 0), sin = si.concat(duda).filter(i => !ING[i][c].p).length;
+    const caja = (t, s, l) => l.length ? `<div class="sec">${t}</div>${s ? `<p class="small" style="margin-top:0;">${s}</p>` : ''}${l.map(row).join('')}` : '';
+    return top('Lista de la compra', '#/compra') + `<div class="wrap">
+      <div class="tabs"><a href="#/compra/carrefour" class="${c === 'c' ? 'on' : ''}">Carrefour</a><a href="#/compra/mercadona" class="${c === 'm' ? 'on' : ''}">Mercadona</a></div>
+      <p class="small">Para ${eleg.length === 1 ? 'una gilda: ' + eleg[0].nombre : eleg.length + ' gildas'}. <a href="#/compra" style="text-decoration:underline;">Cambiar</a><br>Toca un producto para tacharlo. Los productos y precios (dic. 2026) pueden cambiar según la tienda.</p>
+      ${caja('En ' + nom, '', si)}
+      ${caja('Puede que no lo tengan', 'Mira en la tienda. Si no está, abajo te digo dónde.', duda)}
+      ${caja('Solo en ' + onom, '', alli)}
+      ${caja('Ni en Carrefour ni en Mercadona', 'No lo hemos encontrado en ninguno de los dos. Hay que comprarlo en otro sitio.', nada)}
+      ${total ? `<div class="total"><span>Con precio</span><span>≈ ${eur(total)}</span></div>${sin ? `<p class="small" style="text-align:right;">Faltan por sumar ${sin} ${sin === 1 ? 'producto' : 'productos'} sin precio</p>` : ''}` : ''}
+      <details class="card" style="margin-top:14px;"><summary><b>Para beber y picar</b></summary><div style="margin-top:10px;">${extra.map(row).join('')}</div></details>
       <button class="btn light" id="reset">Desmarcar todo</button>
     </div>`;
   },
@@ -146,10 +177,14 @@ const V = {
     </div>`;
   },
 
-  trucos() {
-    return top('Trucos y errores') + `<div class="wrap">` + TRUCOS.map(([ok, t, s]) => `
-      <div class="card truco"><div class="s" style="background:${ok ? 'var(--oliva)' : 'var(--rojo)'}">${ok ? '✓' : '✕'}</div>
-      <div><b>${t}</b><div class="small">${s}</div></div></div>`).join('') + `</div>`;
+  trucos(n) {
+    n = Math.max(0, Math.min(+n || 0, TRUCOS.length - 1));
+    const t = TRUCOS[n], ult = n === TRUCOS.length - 1;
+    return top('Trucos y errores') + `<a class="slide ${t.ok ? 'si' : 'no'}" href="#/trucos/${ult ? 0 : n + 1}">
+      <div class="simg ${t.d ? 'dd' : ''}">${t.im ? `<img src="${img(t.im)}" alt="">` : draw(t.d)}<span class="semo">${t.e}</span></div>
+      <div class="stxt"><span class="smark">${t.ok ? '✓ Hazlo' : '✕ Evítalo'}</span><h2>${t.t}</h2><p>${t.s}</p></div>
+    </a>
+    <div class="nav2"><a class="btn light" ${n ? `href="#/trucos/${n - 1}"` : 'style="visibility:hidden"'}>‹</a><div class="cuenta">${n + 1} / ${TRUCOS.length}</div><a class="btn" href="${ult ? '#/' : '#/trucos/' + (n + 1)}">${ult ? 'Fin' : '›'}</a></div>`;
   },
 
   acompana() {
@@ -182,6 +217,7 @@ const V = {
       <p><b>Fotos de Wikimedia Commons:</b> portada, Biskuit (CC BY-SA 2.0) · aceitunas, Juan Emilio Prades Bel (CC BY-SA 4.0) · Belarra, Christian Fenske / Gozatu! (CC BY-SA 4.0).</p>
       <p><b>Fotos de producto:</b> colaboradores de Open Food Facts (openfoodfacts.org), CC BY-SA, recortadas. Las marcas pertenecen a sus propietarios.</p>
       <p><b>Gildas de chefs:</b> cada receta enlaza su fuente. Paco Roncero: Google Arts &amp; Culture. Mano Lenta: Gasteiz Hoy. Disfrutar: Gastronomía &amp; Cía. Esta guía no tiene relación con los chefs ni con sus restaurantes.</p>
+      <p><b>Foto de Pedro Subijana:</b> Marcodidio, Wikimedia Commons (CC BY-SA 4.0), recortada. Los vídeos y publicaciones se ven desde YouTube e Instagram y son de sus autores.</p>
       <p><b>Ilustraciones:</b> hechas para esta guía.</p>
       <p>Guía personal, no comercial, hecha como regalo. Diciembre de 2026.</p>
     </div>`;
@@ -195,14 +231,43 @@ function route() {
   else if (a === 'receta') html = V.receta(b);
   else if (a === 'paso') html = V.paso(b, c);
   else if (a === 'compra') html = V.compra(b);
-  else if (V[a] && a !== 'home') html = V[a]();
+  else if (V[a] && a !== 'home') html = V[a](b);
   else html = V.home();
   $app.innerHTML = html;
+  if (a === 'recetas') filtra();
   window.scrollTo(0, 0);
+}
+
+// Enseña solo las gildas que llevan los ingredientes marcados, sin repintar la página
+function filtra() {
+  const ok = RECETAS.filter(cumple), ids = ok.map(r => r.id);
+  document.querySelectorAll('[data-r]').forEach(el => { el.style.display = ids.includes(el.dataset.r) ? '' : 'none'; });
+  document.querySelectorAll('[data-f]').forEach(el => {
+    const b = el.dataset.f, on = filtro.includes(b);
+    el.className = on ? 'on' : '';
+    el.disabled = !on && !ok.some(r => LL(r.id).some(x => corto(x) === b));
+  });
+  document.getElementById('filinfo').innerHTML = filtro.length ? `<b>${ok.length}</b> ${ok.length === 1 ? 'gilda' : 'gildas'} con ${filtro.join(' + ').toLowerCase()} · <a id="filx" style="text-decoration:underline;cursor:pointer;">Quitar filtro</a>` : 'Toca un ingrediente para ver sus gildas. Puedes marcar varios.';
+  const chef = ok.some(r => r.chef);
+  ['hchef', 'pchef'].forEach(i => { document.getElementById(i).style.display = chef ? '' : 'none'; });
+  document.getElementById('fuera').style.display = filtro.length ? 'none' : '';
 }
 
 // Clics: tachar productos, inventa, desmarcar
 $app.addEventListener('click', e => {
+  const fb = e.target.closest('[data-f]');
+  if (fb) { const b = fb.dataset.f; filtro = filtro.includes(b) ? filtro.filter(x => x !== b) : filtro.concat(b); filtra(); return; }
+  if (e.target.id === 'filx') { filtro = []; filtra(); return; }
+  const pk = e.target.closest('[data-pick]');
+  if (pk) {
+    const v = pk.dataset.pick, s = store.get('gildas_sel');
+    if (v === 'todas' || v === 'chefs' || v === 'ninguna') RECETAS.forEach(r => { s[r.id] = v === 'todas' || (v === 'chefs' && !!r.chef); });
+    else s[v] = !s[v];
+    store.set('gildas_sel', s);
+    document.querySelectorAll('.pick').forEach(el => el.classList.toggle('on', !!s[el.dataset.pick]));
+    const n = RECETAS.filter(r => s[r.id]).length, b = document.getElementById('verlista');
+    b.textContent = `Ver mi lista (${n}) ›`; b.classList.toggle('off', !n); return;
+  }
   const it = e.target.closest('.item');
   if (it) {
     const t = location.hash.split('/')[2] || 'carrefour', k = 'compra_' + t, d = store.get(k);
@@ -218,9 +283,14 @@ $app.addEventListener('click', e => {
 let x0 = null;
 $app.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
 $app.addEventListener('touchend', e => {
-  if (x0 === null || !location.hash.startsWith('#/paso/')) return;
+  if (x0 === null) return;
   const dx = e.changedTouches[0].clientX - x0; x0 = null;
   if (Math.abs(dx) < 60) return;
+  if (location.hash.startsWith('#/trucos')) {
+    const n = +location.hash.split('/')[2] || 0, m = Math.max(0, Math.min(TRUCOS.length - 1, n + (dx < 0 ? 1 : -1)));
+    if (m !== n) location.hash = '#/trucos/' + m; return;
+  }
+  if (!location.hash.startsWith('#/paso/')) return;
   const [, , id, n] = location.hash.split('/'), max = pasos(RECETAS.find(r => r.id === id)).length - 1;
   const m = Math.max(0, Math.min(max, +n + (dx < 0 ? 1 : -1)));
   if (m !== +n) location.hash = `#/paso/${id}/${m}`;

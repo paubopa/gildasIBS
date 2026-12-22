@@ -218,14 +218,16 @@ const CAPAS = {
   bocata: [
     () => capa('M16 8 C16 4 128 4 128 8 C130 22 118 25 72 25 C26 25 14 22 16 8z', '#d9984a', '#9a6224') + '<path d="M18 8 C30 5 114 5 126 8 C114 12 30 12 18 8z" fill="#f8e6bd"/>',
     () => rep([...Array(26).keys()], i => `<ellipse cx="${22 + i * 4}" cy="${6 + i * 3 % 4}" rx="3.2" ry="2.3" fill="${i % 3 ? '#8a992f' : '#b9c55a'}" stroke="#56651b" stroke-width=".4"/>`),
-    () => anchoaH([18, 3], [40, -3], [58, 8], [80, 2], 7.5) + anchoaH([66, 3], [86, -3], [104, 8], [128, 2], 7.5),
-    () => guindillaH([20, -3], [44, -9], [62, 4], [86, -3]) + guindillaH([124, -3], [104, -9], [82, 3], [58, -4]),
-    () => capa('M14 -5 C12 -22 34 -27 72 -27 C110 -27 132 -22 130 -5 C112 -8 32 -8 14 -5z', '#dc9c4c', '#9a6224') + rep([38, 62, 86, 108], x => `<path d="M${x - 7} -13 q8 -9 14 -8" fill="none" stroke="#f7ddaa" stroke-width="3" stroke-linecap="round"/>`),
+    () => rep([32, 58, 84, 110], x => `<g filter="url(#fSh)"><ellipse cx="${x}" cy="0" rx="15" ry="3.4" fill="#d8402c" stroke="#9a2114" stroke-width=".5"/></g><ellipse cx="${x - 3}" cy="-1" rx="8" ry="1" fill="#ff9a80" opacity=".8"/>`),
+    () => '<g transform="translate(0 -7)">' + anchoaH([18, 3], [40, -3], [58, 8], [80, 2], 7.5) + anchoaH([66, 3], [86, -3], [104, 8], [128, 2], 7.5) + '</g>',
+    () => '<g transform="translate(0 -6)">' + guindillaH([20, -3], [44, -9], [62, 4], [86, -3]) + guindillaH([124, -3], [104, -9], [82, 3], [58, -4]) + '</g>',
+    () => '<g transform="translate(0 -7)">' + capa('M14 -5 C12 -22 34 -27 72 -27 C110 -27 132 -22 130 -5 C112 -8 32 -8 14 -5z', '#dc9c4c', '#9a6224') + rep([38, 62, 86, 108], x => `<path d="M${x - 7} -13 q8 -9 14 -8" fill="none" stroke="#f7ddaa" stroke-width="3" stroke-linecap="round"/>`) + '</g>',
   ],
 };
-window.capasSVG = (tipo, n) => tipo === 'pepinillo' ? barquita(n) : `<svg viewBox="0 -30 144 60" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible">${CAPAS[tipo].slice(0, n).map(f => f()).join('')}</svg>`;
+window.capasSVG = (tipo, n) => tipo === 'pepinillo' ? barquita(n) : `<svg viewBox="${tipo === 'bocata' ? '0 -37 144 66' : '0 -30 144 60'}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible">${CAPAS[tipo].slice(0, n).map(f => f()).join('')}</svg>`;
 window.barquitaSVG = barquita;
 window.gildaSVG = gilda;
+window.piezaSVG = k => 'pP'.includes(k) ? `<svg viewBox="-26 -36 52 76" style="width:100%;height:100%">${item(k, 0)}</svg>` : `<svg viewBox="-17 -17 34 34" style="width:100%;height:100%">${item(k, 0)}</svg>`;
 document.querySelectorAll('[data-gilda]').forEach(el => {
   const o = {};
   if (el.dataset.hi !== undefined) o.hi = +el.dataset.hi;
