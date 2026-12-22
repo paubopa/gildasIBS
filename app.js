@@ -46,7 +46,7 @@ const V = {
     <div class="wrap">
       <div class="tiles">
         <a class="tile big" href="#/receta/clasica"><div class="draw">${draw('opapo')}</div><div><b>Haz una gilda</b><br><span>La clásica, paso a paso</span></div></a>
-        <a class="tile" href="#/recetas"><div class="ic">📖</div><div><b>Recetas</b><br><span>${RECETAS.length} gildas, ${RECETAS.filter(r => r.chef).length} de chefs</span></div></a>
+        <a class="tile" href="#/recetas"><div class="ic">📖</div><div><b>Recetas</b><br><span>${RECETAS.length} gildas, ${RECETAS.filter(r => r.chef).length} de chefs y famosos</span></div></a>
         <a class="tile" href="#/compra"><div class="ic">🛒</div><div><b>Lista de compra</b><br><span>Elige gildas y sal a comprar</span></div></a>
         <a class="tile" href="#/inventa"><div class="ic">✨</div><div><b>Inventa la tuya</b><br><span>Gilda IBS</span></div></a>
         <a class="tile" href="#/trucos"><div class="ic">✅</div><div><b>Trucos</b><br><span>Y errores típicos</span></div></a>
@@ -70,10 +70,10 @@ const V = {
     <div class="wrap" style="padding-top:10px;">
       <p class="small" id="filinfo" style="margin:0 0 10px;"></p>
       ${RECETAS.filter(r => !r.chef).map(fila).join('')}
-      <h2 id="hchef" style="margin:26px 0 4px;">De grandes chefs</h2>
-      <p class="small" id="pchef" style="margin-top:0;">Con estrellas Michelin (★), premiadas o de cocineros conocidos. Todas se pueden hacer en casa.</p>
+      <h2 id="hchef" style="margin:26px 0 4px;">De chefs y famosos</h2>
+      <p class="small" id="pchef" style="margin-top:0;">Con estrellas Michelin (★), premiadas, de MasterChef o de YouTube. Todas se pueden hacer en casa.</p>
       ${RECETAS.filter(r => r.chef).map(fila).join('')}
-      <div class="card" id="fuera"><h3>Y tres para probar fuera</h3>${CURIOSIDADES.map(([n, s]) => `<p style="margin:.5em 0;"><b>${n}</b><br><span class="small">${s}</span></p>`).join('')}</div>
+      <div class="card" id="fuera"><h3>Y estas, para probar fuera</h3>${CURIOSIDADES.map(([n, s, u]) => `<p style="margin:.5em 0;"><b>${n}</b><br><span class="small">${s}${u ? ` <a href="${u}" target="_blank" rel="noopener" style="text-decoration:underline;">Ver</a>` : ''}</span></p>`).join('')}</div>
     </div>`;
   },
 
@@ -123,7 +123,7 @@ const V = {
     if (!tienda || !eleg.length) {
       return top('Lista de la compra') + `<div class="wrap">
         <h2>¿Qué gildas quieres hacer?</h2>
-        <div class="choice"><button data-pick="todas">Todas</button><button data-pick="chefs">Las de chefs</button><button data-pick="ninguna">Ninguna</button></div>
+        <div class="choice"><button data-pick="todas">Todas</button><button data-pick="chefs">Chefs y famosos</button><button data-pick="ninguna">Ninguna</button></div>
         <div class="picks">${RECETAS.map(r => `<button class="pick ${sel[r.id] ? 'on' : ''}" data-pick="${r.id}"><div>${dib(r)}</div><span>${r.nombre}</span></button>`).join('')}</div>
       </div>
       <div class="nav2"><a class="btn ${eleg.length ? '' : 'off'}" id="verlista" href="#/compra/carrefour">Ver mi lista (${eleg.length}) ›</a></div>`;
@@ -216,7 +216,7 @@ const V = {
     return top('Créditos') + `<div class="wrap small">
       <p><b>Fotos de Wikimedia Commons:</b> portada, Biskuit (CC BY-SA 2.0) · aceitunas, Juan Emilio Prades Bel (CC BY-SA 4.0) · Belarra, Christian Fenske / Gozatu! (CC BY-SA 4.0).</p>
       <p><b>Fotos de producto:</b> colaboradores de Open Food Facts (openfoodfacts.org), CC BY-SA, recortadas. Las marcas pertenecen a sus propietarios.</p>
-      <p><b>Gildas de chefs:</b> cada receta enlaza su fuente. Paco Roncero: Google Arts &amp; Culture. Mano Lenta: Gasteiz Hoy. Disfrutar: Gastronomía &amp; Cía. Esta guía no tiene relación con los chefs ni con sus restaurantes.</p>
+      <p><b>Gildas de chefs:</b> cada receta enlaza su fuente. Paco Roncero: Google Arts &amp; Culture. Mano Lenta: Gasteiz Hoy. Disfrutar: Gastronomía &amp; Cía. Jordi Cruz: Rísbel Magazine. Esta guía no tiene relación con los chefs ni con sus restaurantes.</p>
       <p><b>Foto de Pedro Subijana:</b> Marcodidio, Wikimedia Commons (CC BY-SA 4.0), recortada. Los vídeos y publicaciones se ven desde YouTube e Instagram y son de sus autores.</p>
       <p><b>Ilustraciones:</b> hechas para esta guía.</p>
       <p>Guía personal, no comercial, hecha como regalo. Diciembre de 2026.</p>

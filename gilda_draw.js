@@ -34,7 +34,7 @@ function tube(pts, wf, off = 0) {
 function poly(pts) { return 'M' + pts.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join(' L'); }
 
 const W = { o: 27, r: 27, p: 13, P: 13, a: 24, b: 25, m: 21, t: 21, c: 17, s: 14, k: 15, q: 30, u: 21, e: 12, g: 23, R: 28, x: 24,
-  O: 27, S: 27, U: 27, f: 25, i: 23, l: 22, G: 25, M: 25, z: 15, n: 24, j: 24, y: 23, h: 24, A: 24, B: 22, d: 15, T: 22 };
+  O: 27, S: 27, U: 27, f: 25, i: 23, l: 22, G: 25, M: 25, z: 15, n: 24, j: 24, y: 23, h: 24, A: 24, B: 22, d: 15, T: 22, L: 25, J: 13, C: 20, V: 27, w: 19 };
 
 function olive(x, stuffed) {
   const dots = [[-6, -3], [-2, 5], [4, -6], [7, 3], [-8, 4], [1, -1], [5, 7]].map(d => `<circle cx="${x + d[0]}" cy="${d[1]}" r=".45" fill="#eef2bd" opacity=".45"/>`).join('');
@@ -61,7 +61,7 @@ function guindilla(x, flip) {
     <ellipse cx="${st[0]}" cy="${st[1] + .4}" rx="3.2" ry="2" fill="#6c8a2a"/>`;
 }
 function fold(x, kind) {
-  const base = { a: 6.6, b: 7, m: 5.6, e: 5.2, S: 7.4, U: 7.4, f: 7, i: 6 }[kind];
+  const base = { a: 6.6, b: 7, m: 5.6, e: 5.2, S: 7.4, U: 7.4, f: 7, i: 6, L: 7.4 }[kind];
   const sp = base * 1.22, h = kind === 'e' ? 9.5 : 12.5, r = sp / 2, layers = kind === 'e' ? 2 : 3;
   const x0 = x - sp * (layers - 1) / 2;
   const vert = (xi, y0, y1, b) => bez([xi, y0], [xi + b, y0 + (y1 - y0) * .33], [xi - b, y0 + (y1 - y0) * .66], [xi, y1], 16);
@@ -79,7 +79,8 @@ function fold(x, kind) {
     S: { out: '#b9512a', skin: '#e8713c', sheen: '#ffc7a0', flesh: '#f58a52', hl: '#ffd9bd', w: base },
     U: { out: '#b4604a', skin: '#d98068', sheen: '#f7cdb9', flesh: '#eba08a', hl: '#ffe2d6', w: base },
     f: { out: '#4a3416', skin: '#6b4c22', sheen: '#c9a35a', flesh: '#e2c48e', hl: '#fbeccb', w: base },
-    i: { out: '#6d1420', skin: '#efd9c4', sheen: '#fff3e6', flesh: '#a82a38', hl: '#e39a9a', w: base } }[kind];
+    i: { out: '#6d1420', skin: '#efd9c4', sheen: '#fff3e6', flesh: '#a82a38', hl: '#e39a9a', w: base },
+    L: { out: '#a99f94', skin: '#d9cfc6', sheen: '#ffffff', flesh: '#f7efe9', hl: '#ffffff', w: base } }[kind];
   const ends = t => (t < .05 ? .75 + 5 * t : t > .9 ? .35 + 6.5 * (1 - t) : 1);
   let g = `<g filter="url(#fSh)"><path d="${tube(pts, t => C.w * ends(t))}" fill="${C.out}"/></g>
     <path d="${tube(pts, t => C.w * .42 * ends(t), C.w * .27)}" fill="${C.skin}"/>
@@ -104,7 +105,15 @@ function rollito(x) {
     case 'r': return olive(x, true);
     case 'p': return guindilla(x, false);
     case 'P': return guindilla(x, true);
-    case 'a': case 'b': case 'm': case 'e': case 'S': case 'U': case 'f': case 'i': return fold(x, k);
+    case 'a': case 'b': case 'm': case 'e': case 'S': case 'U': case 'f': case 'i': case 'L': return fold(x, k);
+    case 'J': return `<g filter="url(#fSh)"><path d="M${x} -10 C${x + 3} -7 ${x + 7} -2 ${x + 6} 4 C${x + 5} 10 ${x - 5} 10 ${x - 6} 4 C${x - 7} -2 ${x - 2} -6 ${x} -10z" fill="#f6ecd0" stroke="#bfa972" stroke-width=".5"/></g>
+      <path d="M${x - 2} 6 C${x - 4} 1 ${x - 2} -3 ${x} -7" fill="none" stroke="#d9c896" stroke-width=".7"/><ellipse cx="${x + 2.4}" cy="-.5" rx="1.3" ry="3.4" fill="#fff" opacity=".8"/>`;
+    case 'C': return `<g filter="url(#fSh)"><path d="M${x - 9} 9 C${x - 10} -5 ${x - 4} -12 ${x + 3} -13 C${x + 8} -9 ${x + 10} 2 ${x + 8} 10 C${x + 2} 13 ${x - 5} 12 ${x - 9} 9z" fill="#f7f3ea" stroke="#b9ab93" stroke-width=".5"/></g>
+      <path d="M${x - 5} 9 C${x - 6} -2 ${x - 2} -8 ${x + 3} -10 M${x - 1} 10 C${x - 2} 1 ${x + 1} -4 ${x + 4} -6 M${x + 3} 10 C${x + 3} 4 ${x + 4} 1 ${x + 6} -1" fill="none" stroke="#cfc2aa" stroke-width=".9"/>`;
+    case 'V': return `<g filter="url(#fSh)"><path d="M${x - 12} -12 l22 -1.5 l2.5 25 l-23 1.5z" fill="#e9a79a" stroke="#a85c50" stroke-width=".5"/></g>
+      <path d="M${x - 11} -7 q11 -5 22 -1 M${x - 10.6} -1.5 q11 -5 22 -1 M${x - 10.2} 4 q11 -5 22 -1 M${x - 9.8} 9.5 q11 -5 22 -1" fill="none" stroke="#fdeee6" stroke-width="1.7" opacity=".9"/>`;
+    case 'w': return `<g filter="url(#fSh)"><circle cx="${x}" cy="0" r="9.4" fill="#fffefa" stroke="#d3cdbf" stroke-width=".5"/></g>
+      <path d="M${x - 6} 5.5 a8 8 0 0 0 12 0" fill="none" stroke="#e4ded0" stroke-width="1.6"/><ellipse cx="${x - 3}" cy="-3.6" rx="2.6" ry="1.7" fill="#fff"/>`;
     case 'O': return `<g filter="url(#fSh)"><ellipse cx="${x}" cy="0" rx="13.4" ry="12" fill="#2d2233" stroke="#17101c" stroke-width=".4"/></g>
       <ellipse cx="${x}" cy="7.5" rx="8" ry="2.6" fill="#7a5f80" opacity=".4"/><ellipse cx="${x - 4.8}" cy="-5.8" rx="4" ry="2" fill="#fff" opacity=".55" transform="rotate(-22 ${x - 4.8} -5.8)"/>`;
     case 'l': return `<g filter="url(#fSh)"><circle cx="${x}" cy="0" r="10.6" fill="#8e3350" stroke="#5e1b32" stroke-width=".5"/></g>

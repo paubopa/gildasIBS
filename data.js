@@ -35,6 +35,11 @@ const PIEZAS = {
   h: ['Huevo de codorniz', 'Cocido y pelado. Despacio, que no se abra.'],
   A: ['Corazón de alcachofa', 'En conserva y bien escurrido.'],
   B: ['Membrillo', 'Dado de 1,5 cm.'],
+  L: ['Lubina curada', 'Una lámina doblada en tres capas.'],
+  J: ['Ajo encurtido', 'Un diente, por el centro. Despacio, que no se parta.'],
+  C: ['Cebolla', 'Un trozo de dos o tres capas.'],
+  V: ['Ventresca de atún', 'Un taco grande, por el centro. Con cuidado: se deshace.'],
+  w: ['Mini mozzarella', 'Entera y bien escurrida.'],
 };
 
 const RECETAS = [
@@ -206,10 +211,49 @@ const RECETAS = [
     ],
     truco: 'El suyo lleva además patatas paja de bolsa, que crujen. Si las pones, en el último momento.', fin: 'Pártelo por la mitad y a comer con las manos.',
     origen: 'Ingredientes de su receta en RTVE Cocina (2021). Las cantidades y el orden son nuestros.', url: 'https://www.youtube.com/watch?v=r8kjSsuH2zQ' },
+  { id: 'danixxl', n: 24, chef: 'Dani García', nombre: 'Gilda XXL de ventresca', tag: 'Tres estrellas en 2018', g: 'CpoaV',
+    desc: 'La clásica en tamaño gigante, con cebolla y un taco de ventresca de atún que se deshace.',
+    ing: ['1 taco grande de ventresca de atún', '1 trozo de cebolla', '1 guindilla', '1 aceituna', '1 anchoa', 'Aceite de oliva, laurel, pimienta en grano y 2 dientes de ajo', 'Un trozo de alga kombu (opcional)', '1 palillo de 15 cm'],
+    prep: ['Congela antes la ventresca 5 días a −20 °C, por el anisakis. Descongélala en la nevera.', 'Calienta el aceite a 60 °C con el laurel, la pimienta, el ajo roto y el alga. Usa un termómetro.', 'Sala un poco los tacos y tenlos 10 minutos en el aceite, siempre a 60 °C.', 'Pásalos a la nevera. Sácalos un rato antes de montar, para que no estén helados.'],
+    truco: 'Dani García añade al aceite un trocito de la parte más grasa del atún: da mucho más sabor.', fin: 'Una pizca de sal. Esta no cabe en un bocado: son dos o tres.',
+    origen: 'Es su receta de agosto de 2026, en su canal. Congelar el pescado es consejo nuestro.', url: 'https://www.youtube.com/watch?v=Z6dC0Dp0znI' },
+  { id: 'danilubina', n: 25, chef: 'Dani García', nombre: 'Gilda de lubina', tag: 'Para Carrefour', g: 'osLJp',
+    desc: 'Cambia la anchoa por lubina curada con lima. Fresca, con tomate seco y ajo encurtido.',
+    ing: ['1 lámina fina de lubina, sin piel ni espinas', '1 aceituna', '1 tomate seco', '1 ajo encurtido', '1 guindilla', 'Sal, pimienta y zumo de lima', 'Albahaca seca y aceite de oliva'],
+    prep: ['Congela antes la lubina 5 días a −20 °C, por el anisakis. Descongélala en la nevera.', 'Córtala en láminas finas. Ponles sal, pimienta y zumo de lima, y déjalas 10 minutos como mínimo.', 'Sécalas un poco con papel.'],
+    truco: 'Pide en la pescadería que te la den en lomos limpios.', fin: 'Albahaca seca, un hilo de aceite y a comer.',
+    origen: 'Ingredientes y curado, de su vídeo con Carrefour (2022). El orden es aproximado y congelar el pescado es consejo nuestro.', url: 'https://www.youtube.com/watch?v=tASGWMTqXwQ' },
+  { id: 'gabriela', n: 26, chef: 'Gabriela Hinojosa', nombre: 'Atún rojo y wasabi', tag: 'Ganadora de MasterChef 13', g: 'opPT',
+    desc: 'Con toque japonés: doble guindilla, atún rojo y wasabi en vez de anchoa.',
+    ing: ['1 aceituna', '2 guindillas', '1 dado de atún rojo', 'Una punta de wasabi', 'Aceite de oliva virgen extra'],
+    prep: ['Congela antes el atún 5 días a −20 °C, por el anisakis. Descongélalo en la nevera.', 'Sécalo y córtalo en dados pequeños, para que quepa en un bocado.', 'Mezcla el wasabi con una cucharada de aceite.'],
+    truco: '¿No te gusta el picante? Pon solo una guindilla y muy poco wasabi.', fin: 'Unas gotas del aceite con wasabi por encima.',
+    origen: 'Es su receta de 2026. Ella usa perlas de aceite con wasabi; la mezcla casera es nuestra. En el vídeo congela el atún 48 horas; en un congelador de casa, mejor 5 días.', url: 'https://www.youtube.com/watch?v=0aaxeTr0vGc' },
+  { id: 'bastard', n: 27, chef: 'Sergio Bastard', nombre: 'Mejillón y pimentón', tag: '★ Casona del Judío, Santander', g: 'Mapo',
+    desc: 'La clásica con un mejillón y unos puntos de mahonesa de pimentón.',
+    ing: ['1 mejillón', '1 anchoa', '1 guindilla', '1 aceituna', '100 g de mahonesa', '1 cucharadita de pimentón', '1 diente de ajo', '30 ml de aceite de oliva'],
+    prep: ['Dora el ajo en el aceite, a fuego suave. Fuera del fuego, añade el pimentón y tritura.', 'Cuando se enfríe, mézclalo con la mahonesa, tritura otra vez y cuela.', 'Escurre y seca el mejillón.'],
+    truco: 'El pimentón se quema en segundos y amarga: por eso va fuera del fuego.', fin: 'Unos puntos de mahonesa de pimentón y de un solo bocado.',
+    origen: 'Es su receta para Conservas Consorcio (2024). La cantidad de pimentón es nuestra. La mahonesa da para muchas gildas.', url: 'https://www.youtube.com/watch?v=hLRPqdSANAU' },
+  { id: 'inma', n: 28, chef: 'Inma López', nombre: 'Gilda de piquillo', tag: 'YouTube · La Cocina de Inma López', g: 'eoa',
+    desc: 'Sin guindilla: el piquillo pone un punto dulce. Para quien no quiere nada de picante.',
+    ing: ['½ pimiento del piquillo', '1 aceituna', '1 anchoa', 'Aceite de oliva virgen extra'],
+    prep: ['Corta el pimiento por la mitad y sécalo con papel.', 'Enrolla la anchoa sobre sí misma.'],
+    truco: 'Busca un piquillo carnoso y firme: si está blando, se rompe al pincharlo.',
+    origen: 'Es una de las gildas de su vídeo de septiembre de 2026.', url: 'https://www.youtube.com/watch?v=3fL-o5IFLNM' },
+  { id: 'langostino', n: 29, chef: 'Food and Glory', nombre: 'Royal de langostino', tag: 'YouTube e Instagram', g: 'oeGpeow',
+    desc: 'La de fiesta: langostino abrazado por una guindilla, con piquillo y mozzarella.',
+    ing: ['1 langostino cocido y pelado', '1 guindilla larga', '1 pimiento del piquillo', '2 aceitunas sin hueso', '1 mini mozzarella', 'Aceite de oliva virgen extra', '1 palillo de 15 cm'],
+    prep: ['Corta el pimiento en dos tiras y enróllalas.', 'Seca bien el langostino, el pimiento y la mozzarella.'],
+    truco: 'La guindilla va rodeando el langostino por fuera: pínchala por las dos puntas.', fin: 'Un hilo de aceite de oliva. Es larga: cómela en dos bocados.',
+    origen: 'Es su receta de noviembre de 2026.', url: 'https://www.youtube.com/watch?v=cXDudtZdzSk' },
 ];
 
 // Gildas de chef que no se pueden hacer en casa: solo para contarlas
 const CURIOSIDADES = [
+  ['Jordi Cruz · ABaC, Barcelona ★★★', 'El jurado de MasterChef ha servido la gilda en su menú: un lomo de anchoa presentado como si fuera una gilda. No hemos encontrado la receta publicada.', 'https://risbelmagazine.es/restaurantes/abac-menu-degustacion-opinion'],
+  ['Bodega Borrás · Barcelona', 'Convierte la gilda en un plato que recuerda a un tiradito peruano. Sale en un vídeo de El Comidista (2023), donde también habla de gildas el chef Andoni Luis Aduriz (Mugaritz).', 'https://www.youtube.com/watch?v=nfTz6i1j27g'],
+  ['Jorge Cremades · Madrid', 'El humorista salió a buscar la mejor gilda de Madrid, de la clásica de bareto a una de anguila.', 'https://www.youtube.com/watch?v=K5grqHlxWGc'],
   ['Disfrutar · Barcelona ★★★', 'Oriol Castro, Eduard Xatruch y Mateu Casañas la sirven en plato: caballa marinada, anchoa, alcaparras, jugo de guindilla y una aceituna que por dentro es líquida.'],
   ['Paco Roncero · Madrid', 'Parece una aceituna, pero es una gilda: anchoa, aceituna y guindilla en un solo bocado que estalla en la boca.'],
   ['Mano Lenta · Vitoria', 'Primer premio de 2023: sobre pan crujiente, con piquillo, gelatina de txakoli, esferas de aceituna y piparra, y gel de vermut.'],
@@ -228,6 +272,12 @@ const CHEF = {
   guerrero: { yt: 'VFwNS5Y4ibI', pie: 'Diego Guerrero prepara una gilda (Carrefour España, 2017).', ver: 'Ver la foto del plato original' },
   dejorge: { ig: 'robinfood', yt: 'MkWZFL1LfHs', pie: 'David de Jorge, con unas anchoas con mahonesa de aceitunas (canal Robin Food). No es esta gilda.' },
   bocata: { ig: 'gipsychef', yt: 'r8kjSsuH2zQ', pie: 'Gipsy Chef prepara el bocata (RTVE Cocina).' },
+  danixxl: { ig: 'danigarcia7', yt: 'Z6dC0Dp0znI', pie: 'Dani García prepara esta gilda en su canal.' },
+  danilubina: { ig: 'danigarcia7', yt: 'tASGWMTqXwQ', pie: 'Dani García prepara esta gilda (Carrefour España).' },
+  gabriela: { ig: 'gabrielamchef13', yt: '0aaxeTr0vGc', pie: 'Gabriela prepara esta gilda (Milar Comelsa TV). La gilda empieza hacia el minuto 2:40.' },
+  bastard: { yt: 'hLRPqdSANAU', pie: 'Sergio Bastard prepara esta gilda (Grupo Consorcio).' },
+  inma: { ig: 'inmikilopez', yt: '3fL-o5IFLNM', pie: 'Inma López y sus gildas. La de piquillo, en el minuto 8:46.' },
+  langostino: { ig: 'foodandglory_recetas', yt: 'cXDudtZdzSk', pie: 'Seis gildas de Food and Glory. La de langostino, en el minuto 3:48.' },
 };
 
 // Qué lleva cada gilda (sirve para el buscador y para la lista de la compra)
@@ -240,6 +290,8 @@ const LLEVA = {
   berasategui: 'acei guin atun anch alcn aove pal', atrio: 'manz angu iber limo pal', trucha: 'acei guin anch truc aove pal',
   subijana: 'boq guin acei peta cebo aove pal', potxolo: 'gord anch guin mayo cebr negr verm', mygilda: 'acei anch guin caba cebt aove gine',
   guerrero: 'tost guin anch acei cerv', dejorge: 'acei guin anch aove pal', bocata: 'panc acei alca toma anch guin aove',
+  danixxl: 'vent cebb guin acei anch laur aove pal', danilubina: 'lubi acei toms ajoe guin lima alba aove pal', gabriela: 'acei guin atun wasa aove pal',
+  bastard: 'meji anch guin acei mayo pimd ajo aove pal', inma: 'pim acei anch aove pal', langostino: 'acei pim lang guin mozz aove pal',
 };
 
 // Ingredientes. c = Carrefour, m = Mercadona. Dentro: m marca, p precio, img foto, alt consejo.
@@ -267,6 +319,18 @@ const ING = {
   truc: { n: 'Trucha ahumada', b: 'Trucha ahumada', k: 'U', otro: 'Pescaderías y tiendas de ahumados.', c: { m: 'Zona de ahumados', duda: 1, alt: 'Si no hay, salmón ahumado.' }, m: { m: 'Zona de ahumados', duda: 1, alt: 'Si no hay, salmón ahumado Hacendado (100 g, unos 3,70 €).' } },
   angu: { n: 'Anguila ahumada', b: 'Anguila', k: 'f', otro: 'Pescadería buena, tienda de ahumados u online.', c: { no: 1, alt: 'Se puede cambiar por trucha o salmón ahumado.' }, m: { no: 1, alt: 'Se puede cambiar por trucha o salmón ahumado.' } },
   atun: { n: 'Atún rojo', b: 'Atún', k: 'T', otro: 'Pescadería. Mejor ya congelado.', c: { m: 'Pescadería o congelados', duda: 1, alt: 'Más fácil: bonito en conserva.' }, m: { m: 'Pescadería o congelados', duda: 1, alt: 'Más fácil: bonito en conserva.' } },
+  vent: { n: 'Ventresca de atún', b: 'Atún', k: 'V', f: 0, otro: 'Pescadería buena. Encárgala antes.', c: { m: 'Pescadería o congelados', duda: 1, alt: 'Fresca o congelada, no en lata.' }, m: { m: 'Pescadería o congelados', duda: 1, alt: 'Fresca o congelada, no en lata.' } },
+  lubi: { n: 'Lubina en lomos', b: 'Lubina', k: 'L', c: { m: 'Pescadería', alt: 'Pídela limpia, sin piel ni espinas.' }, m: { m: 'Pescadería', alt: 'Pídela limpia, sin piel ni espinas.' } },
+  meji: { n: 'Mejillones en escabeche', b: 'Mejillón', k: 'M', c: { m: 'Lata pequeña · los más grandes', alt: '' }, m: { m: 'Lata pequeña · los más grandes', alt: '' } },
+  lang: { n: 'Langostinos cocidos', b: 'Langostino', k: 'G', c: { m: 'Pescadería, nevera o congelados', alt: 'Ya cocidos.' }, m: { m: 'Pescadería, nevera o congelados', alt: 'Ya cocidos.' } },
+  mozz: { n: 'Mini mozzarellas', b: 'Queso', k: 'w', f: 0, c: { m: 'En bolitas · nevera', alt: '' }, m: { m: 'En bolitas · nevera', alt: '' } },
+  ajoe: { n: 'Ajos encurtidos', b: 'Ajo encurtido', k: 'J', otro: 'Puesto de encurtidos del mercado.', c: { m: 'Zona de encurtidos', duda: 1, alt: '' }, m: { m: 'Zona de encurtidos', duda: 1, alt: '' } },
+  cebb: { n: 'Cebolla', b: 'Cebolla', k: 'C', c: { m: 'Una pequeña', alt: '' }, m: { m: 'Una pequeña', alt: '' } },
+  wasa: { n: 'Wasabi en tubo', b: 'Wasabi', e: '🟢', otro: 'Tienda de alimentación asiática.', c: { m: 'Zona de comida japonesa', duda: 1, alt: '' }, m: { m: 'Zona de comida japonesa', duda: 1, alt: '' } },
+  pimd: { n: 'Pimentón', b: 'Pimentón', e: '🌶️', f: 0, c: { m: 'De la Vera, dulce', alt: '' }, m: { m: 'De la Vera, dulce', alt: '' } },
+  laur: { n: 'Laurel, pimienta en grano y ajo', b: 'Laurel', e: '🍃', f: 0, c: { m: 'Muy poca cantidad', alt: 'El alga kombu es opcional.' }, m: { m: 'Muy poca cantidad', alt: 'El alga kombu es opcional.' } },
+  lima: { n: 'Lima', b: 'Lima', e: '🍋', f: 0, c: { m: 'Una', alt: '' }, m: { m: 'Una', alt: '' } },
+  alba: { n: 'Albahaca seca', b: 'Albahaca', e: '🌿', f: 0, c: { m: 'Un bote', alt: '' }, m: { m: 'Un bote', alt: '' } },
   caba: { n: 'Caballa en aceite de oliva', b: 'Caballa', e: '🐟', c: { m: 'Cualquier marca · lata', alt: '' }, m: { m: 'Hacendado · filetes de caballa del sur', alt: '' } },
   iber: { n: 'Jamón o lomo ibérico en lonchas finas', b: 'Ibérico', k: 'i', c: { m: 'Charcutería o envasado', alt: '' }, m: { m: 'Charcutería o envasado', alt: '' } },
   peta: { n: 'Petazetas', b: 'Petazetas', e: '🎆', otro: 'Tienda de chuches, de repostería u online.', c: { no: 1, alt: 'La gilda también sale bien sin ellos.' }, m: { no: 1, alt: 'La gilda también sale bien sin ellos.' } },
@@ -314,7 +378,7 @@ const TRUCOS = [
 // Para "Inventa la tuya"
 const COMBINA = {
   verde: [['o', 'Aceituna'], ['r', 'Aceituna rellena'], ['O', 'Aceituna negra'], ['k', 'Alcaparrón']],
-  acido: [['p', 'Guindilla'], ['c', 'Cebolleta'], ['g', 'Pepinillo'], ['z', 'Zanahoria encurtida'], ['n', 'Piña'], ['j', 'Manzana ácida']],
+  acido: [['p', 'Guindilla'], ['c', 'Cebolleta'], ['g', 'Pepinillo'], ['z', 'Zanahoria encurtida'], ['J', 'Ajo encurtido'], ['n', 'Piña'], ['j', 'Manzana ácida']],
   salado: [['a', 'Anchoa'], ['b', 'Boquerón'], ['t', 'Bonito'], ['m', 'Mojama'], ['S', 'Salmón ahumado'], ['U', 'Trucha ahumada'], ['f', 'Anguila ahumada'], ['i', 'Jamón ibérico'], ['l', 'Pulpo'], ['G', 'Langostino'], ['M', 'Mejillón']],
-  extra: [['', 'Nada'], ['e', 'Pimiento asado'], ['s', 'Tomate seco'], ['y', 'Tomate cherry'], ['q', 'Queso'], ['h', 'Huevo de codorniz'], ['A', 'Alcachofa'], ['u', 'Uva'], ['B', 'Membrillo']],
+  extra: [['', 'Nada'], ['e', 'Pimiento asado'], ['s', 'Tomate seco'], ['y', 'Tomate cherry'], ['q', 'Queso'], ['w', 'Mozzarella'], ['h', 'Huevo de codorniz'], ['A', 'Alcachofa'], ['u', 'Uva'], ['B', 'Membrillo']],
 };
