@@ -294,6 +294,17 @@ const LLEVA = {
   bastard: 'meji anch guin acei mayo pimd ajo aove pal', inma: 'pim acei anch aove pal', langostino: 'acei pim lang guin mozz aove pal',
 };
 
+// Dificultad. 1: escurrir y pinchar. 2: hay que cortar, enrollar o hacer una salsa. 3: cocinar, varias elaboraciones o pescado crudo
+const NIVEL = ['', 'Muy sencilla', 'Nivel medio', 'Compleja'];
+const DIFICULTAD = {
+  clasica: 1, boqueron: 1, matrimonio: 1, mojama: 1, vegetal: 1, pimiento: 1, cebolleta: 1, pan: 1, trucha: 1, dejorge: 1, inma: 1,
+  bonito: 2, indurain: 2, queso: 2, pepinillo: 2, rollito: 2, cenador: 2, sinpalillo: 2, atrio: 2, subijana: 2, bocata: 2, bastard: 2, langostino: 2,
+  berasategui: 3, potxolo: 3, mygilda: 3, guerrero: 3, danixxl: 3, danilubina: 3, gabriela: 3,
+};
+// Letra del dibujo → ingrediente (para las gildas inventadas)
+const PIEZA_ING = { o: 'acei', r: 'rell', O: 'negr', k: 'alcn', p: 'guin', c: 'ceb', g: 'pep', z: 'zana', J: 'ajoe', n: 'pina', j: 'manz', a: 'anch', b: 'boq', t: 'bon', m: 'moj',
+  S: 'salm', U: 'truc', f: 'angu', i: 'iber', l: 'pulp', G: 'lang', M: 'meji', e: 'pim', s: 'toms', y: 'cher', q: 'ques', w: 'mozz', h: 'huev', A: 'alcf', u: 'uva', B: 'memb' };
+
 // Ingredientes. c = Carrefour, m = Mercadona. Dentro: m marca, p precio, img foto, alt consejo.
 //   duda: 1 → puede que no esté.  no: 1 → no encontrado en ese súper.  k = letra del dibujo, e = emoji
 //   otro = dónde comprarlo si no está.  f: 0 → no sale en el buscador
@@ -331,6 +342,14 @@ const ING = {
   laur: { n: 'Laurel, pimienta en grano y ajo', b: 'Laurel', e: '🍃', f: 0, c: { m: 'Muy poca cantidad', alt: 'El alga kombu es opcional.' }, m: { m: 'Muy poca cantidad', alt: 'El alga kombu es opcional.' } },
   lima: { n: 'Lima', b: 'Lima', e: '🍋', f: 0, c: { m: 'Una', alt: '' }, m: { m: 'Una', alt: '' } },
   alba: { n: 'Albahaca seca', b: 'Albahaca', e: '🌿', f: 0, c: { m: 'Un bote', alt: '' }, m: { m: 'Un bote', alt: '' } },
+  zana: { n: 'Zanahoria encurtida', b: 'Zanahoria', k: 'z', otro: 'Puesto de encurtidos del mercado.', c: { m: 'Zona de encurtidos', duda: 1, alt: '' }, m: { m: 'Zona de encurtidos', duda: 1, alt: '' } },
+  salm: { n: 'Salmón ahumado', b: 'Salmón ahumado', k: 'S', c: { m: 'Zona de ahumados', alt: '' }, m: { m: 'Zona de ahumados', alt: '' } },
+  pulp: { n: 'Pulpo cocido', b: 'Pulpo', k: 'l', c: { m: 'Envasado, ya cocido', alt: '' }, m: { m: 'Envasado, ya cocido', alt: '' } },
+  cher: { n: 'Tomates cherry', b: 'Tomate cherry', k: 'y', c: { m: 'Una bandeja', alt: '' }, m: { m: 'Una bandeja', alt: '' } },
+  huev: { n: 'Huevos de codorniz', b: 'Huevo de codorniz', k: 'h', c: { m: 'Frescos o ya cocidos', alt: '' }, m: { m: 'Frescos o ya cocidos', alt: '' } },
+  alcf: { n: 'Corazones de alcachofa', b: 'Alcachofa', k: 'A', c: { m: 'En conserva', alt: '' }, m: { m: 'En conserva', alt: '' } },
+  uva: { n: 'Uvas sin pepitas', b: 'Uva', k: 'u', c: { m: 'Un racimo pequeño', alt: '' }, m: { m: 'Un racimo pequeño', alt: '' } },
+  memb: { n: 'Membrillo', b: 'Membrillo', k: 'B', c: { m: 'En bloque', alt: '' }, m: { m: 'En bloque', alt: '' } },
   caba: { n: 'Caballa en aceite de oliva', b: 'Caballa', e: '🐟', c: { m: 'Cualquier marca · lata', alt: '' }, m: { m: 'Hacendado · filetes de caballa del sur', alt: '' } },
   iber: { n: 'Jamón o lomo ibérico en lonchas finas', b: 'Ibérico', k: 'i', c: { m: 'Charcutería o envasado', alt: '' }, m: { m: 'Charcutería o envasado', alt: '' } },
   peta: { n: 'Petazetas', b: 'Petazetas', e: '🎆', otro: 'Tienda de chuches, de repostería u online.', c: { no: 1, alt: 'La gilda también sale bien sin ellos.' }, m: { no: 1, alt: 'La gilda también sale bien sin ellos.' } },
