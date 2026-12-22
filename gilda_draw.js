@@ -33,7 +33,8 @@ function tube(pts, wf, off = 0) {
 }
 function poly(pts) { return 'M' + pts.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join(' L'); }
 
-const W = { o: 27, r: 27, p: 13, P: 13, a: 24, b: 25, m: 21, t: 21, c: 17, s: 14, k: 15, q: 30, u: 21, e: 12, g: 23, R: 28, x: 24 };
+const W = { o: 27, r: 27, p: 13, P: 13, a: 24, b: 25, m: 21, t: 21, c: 17, s: 14, k: 15, q: 30, u: 21, e: 12, g: 23, R: 28, x: 24,
+  O: 27, S: 27, U: 27, f: 25, i: 23, l: 22, G: 25, M: 25, z: 15, n: 24, j: 24, y: 23, h: 24, A: 24, B: 22, d: 15, T: 22 };
 
 function olive(x, stuffed) {
   const dots = [[-6, -3], [-2, 5], [4, -6], [7, 3], [-8, 4], [1, -1], [5, 7]].map(d => `<circle cx="${x + d[0]}" cy="${d[1]}" r=".45" fill="#eef2bd" opacity=".45"/>`).join('');
@@ -60,7 +61,7 @@ function guindilla(x, flip) {
     <ellipse cx="${st[0]}" cy="${st[1] + .4}" rx="3.2" ry="2" fill="#6c8a2a"/>`;
 }
 function fold(x, kind) {
-  const base = { a: 6.6, b: 7, m: 5.6, e: 5.2 }[kind];
+  const base = { a: 6.6, b: 7, m: 5.6, e: 5.2, S: 7.4, U: 7.4, f: 7, i: 6 }[kind];
   const sp = base * 1.22, h = kind === 'e' ? 9.5 : 12.5, r = sp / 2, layers = kind === 'e' ? 2 : 3;
   const x0 = x - sp * (layers - 1) / 2;
   const vert = (xi, y0, y1, b) => bez([xi, y0], [xi + b, y0 + (y1 - y0) * .33], [xi - b, y0 + (y1 - y0) * .66], [xi, y1], 16);
@@ -74,7 +75,11 @@ function fold(x, kind) {
     a: { out: '#4b2a20', skin: '#6f625c', sheen: '#d9d3cc', flesh: '#9c5a45', hl: '#d39478', w: base },
     b: { out: '#8f8a7e', skin: '#66727a', sheen: '#e3e8ea', flesh: '#f6f2ea', hl: '#ffffff', w: base },
     m: { out: '#3f0f0a', skin: '#5a1a12', sheen: '#9a4a3a', flesh: '#8a2a1c', hl: '#c86a54', w: base },
-    e: { out: '#7d1a0e', skin: '#b42a18', sheen: '#ff9f86', flesh: '#d63b22', hl: '#ffb39f', w: base } }[kind];
+    e: { out: '#7d1a0e', skin: '#b42a18', sheen: '#ff9f86', flesh: '#d63b22', hl: '#ffb39f', w: base },
+    S: { out: '#b9512a', skin: '#e8713c', sheen: '#ffc7a0', flesh: '#f58a52', hl: '#ffd9bd', w: base },
+    U: { out: '#b4604a', skin: '#d98068', sheen: '#f7cdb9', flesh: '#eba08a', hl: '#ffe2d6', w: base },
+    f: { out: '#4a3416', skin: '#6b4c22', sheen: '#c9a35a', flesh: '#e2c48e', hl: '#fbeccb', w: base },
+    i: { out: '#6d1420', skin: '#efd9c4', sheen: '#fff3e6', flesh: '#a82a38', hl: '#e39a9a', w: base } }[kind];
   const ends = t => (t < .05 ? .75 + 5 * t : t > .9 ? .35 + 6.5 * (1 - t) : 1);
   let g = `<g filter="url(#fSh)"><path d="${tube(pts, t => C.w * ends(t))}" fill="${C.out}"/></g>
     <path d="${tube(pts, t => C.w * .42 * ends(t), C.w * .27)}" fill="${C.skin}"/>
@@ -99,7 +104,35 @@ function rollito(x) {
     case 'r': return olive(x, true);
     case 'p': return guindilla(x, false);
     case 'P': return guindilla(x, true);
-    case 'a': case 'b': case 'm': case 'e': return fold(x, k);
+    case 'a': case 'b': case 'm': case 'e': case 'S': case 'U': case 'f': case 'i': return fold(x, k);
+    case 'O': return `<g filter="url(#fSh)"><ellipse cx="${x}" cy="0" rx="13.4" ry="12" fill="#2d2233" stroke="#17101c" stroke-width=".4"/></g>
+      <ellipse cx="${x}" cy="7.5" rx="8" ry="2.6" fill="#7a5f80" opacity=".4"/><ellipse cx="${x - 4.8}" cy="-5.8" rx="4" ry="2" fill="#fff" opacity=".55" transform="rotate(-22 ${x - 4.8} -5.8)"/>`;
+    case 'l': return `<g filter="url(#fSh)"><circle cx="${x}" cy="0" r="10.6" fill="#8e3350" stroke="#5e1b32" stroke-width=".5"/></g>
+      <circle cx="${x}" cy="0" r="8.2" fill="#fbeef0"/><circle cx="${x}" cy="0" r="4" fill="#f1d6dc"/>
+      ${[0, 60, 120, 180, 240, 300].map(a => `<circle cx="${(x + 10.2 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(10.2 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="1.7" fill="#c9788f" stroke="#7a2a44" stroke-width=".4"/>`).join('')}`;
+    case 'G': { const c = arc(x, 1, 8.2, -2.5, 2.3, 40), wf = t => 8.6 - 4.6 * t, tail = c[40];
+      return `<g filter="url(#fSh)"><path d="${tube(c, wf)}" fill="#f7a183" stroke="#d4633f" stroke-width=".5"/>
+        <path d="M${tail[0].toFixed(1)} ${tail[1].toFixed(1)} l-7 -3 l2 4 l-3 4z" fill="#e2552f"/></g>
+        ${[6, 13, 20, 27, 34].map(i => { const a = -2.5 + 4.8 * i / 40, w = wf(i / 40) / 2 * .9; return `<path d="M${(x + (8.2 - w) * Math.cos(a)).toFixed(1)} ${(1 + (8.2 - w) * Math.sin(a)).toFixed(1)} L${(x + (8.2 + w) * Math.cos(a)).toFixed(1)} ${(1 + (8.2 + w) * Math.sin(a)).toFixed(1)}" stroke="#e2552f" stroke-width="1.1" opacity=".75"/>`; }).join('')}`; }
+    case 'M': return `<g filter="url(#fSh)"><path d="M${x - 11} 2 c0 -9 8 -12 15 -10 c7 2 9 8 6 13 c-4 6 -21 6 -21 -3z" fill="#e8892c" stroke="#a9550f" stroke-width=".5"/></g>
+      <path d="M${x - 9} 4 c5 4 14 4 18 -1" fill="none" stroke="#5a3210" stroke-width="1.6" opacity=".7"/><path d="M${x - 6} -3 c4 -4 9 -4 12 -2" fill="none" stroke="#ffd59a" stroke-width="1.5" opacity=".8"/>`;
+    case 'z': return `<g filter="url(#fSh)"><rect x="${x - 6}" y="-11" width="12" height="22" rx="3" fill="#f08a24" stroke="#b85c0c" stroke-width=".5"/></g>
+      <path d="M${x - 3} -9 v18 M${x + 2.5} -9 v18" stroke="#ffc27a" stroke-width="1.2" opacity=".8"/>`;
+    case 'n': return `<g filter="url(#fSh)"><path d="M${x - 11} -10 l20 -2 l2 21 l-20 3z" fill="#f8d13f" stroke="#c2921a" stroke-width=".5"/></g>
+      <path d="M${x - 7} -9 l2 19 M${x - 1} -10 l2 19 M${x + 5} -10 l2 18" stroke="#fff0a6" stroke-width="1.6"/><path d="M${x - 4} -9 l2 19 M${x + 2} -10 l2 19" stroke="#d9a520" stroke-width=".6"/>`;
+    case 'j': return `<g filter="url(#fSh)"><path d="M${x - 11} -8 l22 0 l0 19 l-22 0z" fill="#fbf4d6" stroke="#d2c48c" stroke-width=".5"/><path d="M${x - 11} -8 q11 -7 22 0 l0 2.6 l-22 0z" fill="#8fbf3a" stroke="#5e8a1e" stroke-width=".4"/></g>
+      <path d="M${x - 6} 0 h5 M${x + 1} 5 h6" stroke="#e6d9a4" stroke-width=".8"/>`;
+    case 'y': return `<g filter="url(#fSh)"><circle cx="${x}" cy="0" r="11" fill="#d92d20" stroke="#8f150c" stroke-width=".5"/></g>
+      <path d="M${x} -9 l-4 -3 M${x} -9 l0 -5 M${x} -9 l4 -3" stroke="#4e7a24" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="${x - 4}" cy="-4" rx="3" ry="2" fill="#fff" opacity=".6" transform="rotate(-30 ${x - 4} -4)"/>`;
+    case 'h': return `<g filter="url(#fSh)"><ellipse cx="${x}" cy="0" rx="11.5" ry="10" fill="#fffdf6" stroke="#d8d0bd" stroke-width=".5"/></g>
+      <circle cx="${x + 1}" cy="0" r="5.4" fill="#f5b32c"/><ellipse cx="${x - .5}" cy="-1.8" rx="2" ry="1.2" fill="#ffe08a"/>`;
+    case 'A': return `<g filter="url(#fSh)"><path d="M${x - 11} 4 C${x - 10} -8 ${x - 3} -12 ${x} -13 C${x + 3} -12 ${x + 10} -8 ${x + 11} 4 C${x + 8} 12 ${x - 8} 12 ${x - 11} 4z" fill="#b9bd6e" stroke="#747a32" stroke-width=".5"/></g>
+      <path d="M${x} -12 C${x - 6} -4 ${x - 6} 4 ${x - 2} 9 M${x} -12 C${x + 6} -4 ${x + 6} 4 ${x + 2} 9 M${x - 6} -8 C${x - 10} 0 ${x - 9} 5 ${x - 6} 8 M${x + 6} -8 C${x + 10} 0 ${x + 9} 5 ${x + 6} 8" fill="none" stroke="#7d8338" stroke-width=".8"/><path d="M${x - 3} 5 q3 -6 6 0" fill="#eee9b4"/>`;
+    case 'B': return `<g filter="url(#fSh)"><rect x="${x - 10}" y="-10" width="20" height="20" rx="2" fill="#b8481c" stroke="#7d2a0c" stroke-width=".5"/></g>
+      <rect x="${x - 8}" y="-8.4" width="16" height="4" rx="1.5" fill="#f0905a" opacity=".6"/>`;
+    case 'd': return `<g filter="url(#fSh)"><path d="M${x - 5} -11.5 A11 11.5 0 0 1 ${x - 5} 11.5z" fill="url(#gOl)" stroke="#45521a" stroke-width=".4"/><ellipse cx="${x - 5}" cy="0" rx="3" ry="11.5" fill="#d5dc8c" stroke="#6d7d22" stroke-width=".5"/><ellipse cx="${x - 5}" cy="0" rx="1.4" ry="4.4" fill="#9c5a45"/></g>`;
+    case 'T': return `<g filter="url(#fSh)"><rect x="${x - 10}" y="-10" width="20" height="20" rx="2.5" fill="#b3283a" stroke="#74121f" stroke-width=".5"/></g>
+      <path d="M${x - 8} -4 q8 -4 16 0 M${x - 8} 1 q8 -4 16 0 M${x - 8} 6 q8 -4 16 0" fill="none" stroke="#e58a90" stroke-width=".8" opacity=".8"/>`;
     case 'R': return rollito(x);
     case 't': return `<g filter="url(#fSh)"><path d="M${x - 10} -10 l18 -2 l3 20 l-19 2 z" fill="url(#gBon)" stroke="#a26f50" stroke-width=".4"/></g>
       <path d="M${x - 8} -6 l16 -1.6 M${x - 7.5} -1 l16 -1.6 M${x - 7} 4 l16 -1.6" stroke="#f8e7da" stroke-width=".9"/>
@@ -144,6 +177,54 @@ function gilda(items, opts = {}) {
   const rot = opts.rot ? ` transform="rotate(${opts.rot} ${end / 2} 0)"` : '';
   return `<svg viewBox="0 ${top} ${end + 10} ${bottom - top}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible"><g${rot}>${s}</g></svg>`;
 }
+// Barquita de pepinillo: capas 1 pepinillo, 2 mayonesa, 3 anchoa, 4 bonito, 5 ajo y perejil
+function barquita(n) {
+  let s = `<g filter="url(#fSh)"><path d="M10 0 C18 -22 122 -24 134 -2 C124 22 20 24 10 0z" fill="#6f8f2f" stroke="#40561a" stroke-width=".8"/></g><path d="M16 0 C26 -16 116 -18 127 -2 C116 15 28 17 16 0z" fill="#dfe3a0"/>`;
+  if (n < 2) s += [30, 46, 62, 78, 94, 110].map((x, i) => `<ellipse cx="${x}" cy="${i % 2 ? 3 : -3}" rx="3" ry="1.4" fill="#f6f5cf" stroke="#b9bf6c" stroke-width=".4"/>`).join('');
+  if (n >= 2) s += `<path d="M24 1 l9 -8 l9 14 l9 -15 l9 15 l9 -15 l9 15 l9 -15 l9 14 l9 -13 l8 8" fill="none" stroke="#fff6d8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (n >= 3) { const c = bez([24, 2], [54, -8], [88, 9], [119, -2], 40); s += `<g filter="url(#fSh)"><path d="${tube(c, t => 10 - 4 * t)}" fill="#9c5a45" stroke="#4b2a20" stroke-width=".7"/></g><path d="${tube(c, t => 1.4, -2)}" fill="#d39478" opacity=".8"/>`; }
+  if (n >= 4) s += [[38, -3], [47, 4], [56, -4], [65, 3], [74, -3], [83, 5], [92, -2], [101, 3], [51, -1], [70, 0], [87, 1]].map(([x, y], i) => `<rect x="${x - 5}" y="${y - 3.4}" width="10" height="6.6" rx="2" fill="url(#gBon)" stroke="#a26f50" stroke-width=".4" transform="rotate(${i * 37 % 60 - 30} ${x} ${y})"/>`).join('');
+  if (n >= 5) s += [[34, 1], [42, -5], [49, 6], [58, 0], [66, -5], [75, 5], [82, -3], [90, 4], [98, -4], [106, 1]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.5 : 1.1}" fill="${i % 3 ? '#3f7a22' : '#fffbe8'}"/>`).join('');
+  return `<svg viewBox="0 -28 144 56" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible">${s}</svg>`;
+}
+// Dibujos por capas para las gildas que no van en palillo
+const capa = (d, fill, st) => `<g filter="url(#fSh)"><path d="${d}" fill="${fill}" stroke="${st}" stroke-width=".6"/></g>`;
+const rep = (a, f) => a.map(f).join('');
+function anchoaH(p0, p1, p2, p3, w = 9) { const c = bez(p0, p1, p2, p3, 40);
+  return capa(tube(c, t => w - w * .4 * t), '#9c5a45', '#4b2a20') + `<path d="${tube(c, () => 1.2, -w * .2)}" fill="#d39478" opacity=".8"/>`; }
+function guindillaH(p0, p1, p2, p3, w = 7) { const c = bez(p0, p1, p2, p3, 40);
+  return capa(tube(c, t => w * (1 - .75 * t * t)), '#bcc44d', '#7d8726') + `<path d="${tube(c, t => w * .18 * (1 - .7 * t), -w * .2)}" fill="#f5f7c6" opacity=".85"/>`; }
+const CAPAS = {
+  gordal: [
+    () => `<g filter="url(#fSh)"><ellipse cx="72" cy="3" rx="31" ry="23" fill="url(#gOl)" stroke="#45521a" stroke-width=".6"/></g><ellipse cx="55" cy="3" rx="4" ry="8" fill="#fff" opacity=".35" transform="rotate(18 55 3)"/><ellipse cx="72" cy="-13" rx="18" ry="6.5" fill="#4a5716" stroke="#d5dc8c" stroke-width="1.6"/>`,
+    () => rep([[58, -13], [62, -16], [66, -12], [70, -16], [74, -12], [78, -16], [82, -12], [86, -14], [64, -14], [72, -14], [80, -14]], ([x, y], i) => `<rect x="${x - 2.6}" y="${y - 2}" width="5.2" height="4" rx="1.2" fill="${i % 3 === 1 ? '#bcc44d' : '#9c5a45'}" stroke="${i % 3 === 1 ? '#7d8726' : '#5b3020'}" stroke-width=".4" transform="rotate(${i * 41 % 70 - 35} ${x} ${y})"/>`),
+    () => capa('M61 -14 C60 -20 67 -20 69 -21 C70 -25 76 -25 77 -21 C82 -20 85 -17 82 -14 C77 -11 66 -11 61 -14z', '#fff3cf', '#d9c68c') + rep([[67, -17], [73, -21], [78, -16]], ([x, y]) => `<circle cx="${x}" cy="${y}" r=".9" fill="#9aa534"/>`),
+    () => rep(['M62 -17 q8 -11 17 -5', 'M68 -14 q10 -10 17 -2', 'M65 -22 q8 5 15 -3'], d => `<path d="${d}" fill="none" stroke="#a02c6a" stroke-width="2.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#eaa6c8" stroke-width=".9" stroke-linecap="round"/>`),
+    () => rep([...Array(34).keys()], i => { const l = i % 2, x = l ? 100 + i * 7 % 24 : 22 + i * 5 % 24, y = 17 + i * 5 % 9; return `<circle cx="${x}" cy="${y}" r="${1.2 + i % 3 * .5}" fill="${i % 4 ? '#2d2233' : '#54415c'}"/>`; }),
+  ],
+  plato: [
+    () => `<g filter="url(#fSh)"><ellipse cx="72" cy="0" rx="60" ry="25" fill="#fffdf8" stroke="#d6cfc0" stroke-width=".7"/></g><ellipse cx="72" cy="1" rx="45" ry="17.5" fill="#a9b552" stroke="#86922f" stroke-width=".6"/><path d="M38 -5 q20 -9 42 -8" fill="none" stroke="#d3dc8c" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`,
+    () => rep([[52, 1, -14], [72, -3, 8], [92, 3, -6]], ([x, y, r]) => `<g transform="rotate(${r} ${x} ${y})" filter="url(#fSh)"><rect x="${x - 10}" y="${y - 6}" width="20" height="12" rx="3" fill="#e6cdb8" stroke="#a88467" stroke-width=".5"/><rect x="${x - 10}" y="${y - 6}" width="20" height="4.6" rx="2.2" fill="#6f8390"/><path d="M${x - 7} ${y - 5} l2 3 M${x - 2} ${y - 5} l2 3 M${x + 3} ${y - 5} l2 3" stroke="#2f3b44" stroke-width=".8"/></g>`),
+    () => rep([[44, 8], [62, 9], [63, -7], [82, 8], [84, -8], [104, 0]], ([x, y], i) => i % 2 ? `<circle cx="${x}" cy="${y}" r="3.2" fill="#6d7d22" stroke="#45521a" stroke-width=".5"/><circle cx="${x}" cy="${y}" r="1.2" fill="#d5dc8c"/>` : `<ellipse cx="${x}" cy="${y}" rx="3.4" ry="2.4" fill="#f0f3b8" stroke="#8f9a2d" stroke-width="1.4"/>`),
+    () => rep([[56, -4], [73, 7], [91, -4], [76, -9]], ([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.8" fill="none" stroke="#fff" stroke-width="1.5"/><ellipse cx="${x}" cy="${y}" rx="4.6" ry="3.4" fill="none" stroke="#a9c77a" stroke-width=".5"/>`),
+    () => rep([[36, 2], [48, -9], [54, 13], [92, 12], [100, -7], [108, 5]], ([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#f0c93a" stroke="#c79a17" stroke-width=".4"/><circle cx="${x - .6}" cy="${y - .7}" r=".6" fill="#fff"/>`),
+  ],
+  tosta: [
+    () => `<g filter="url(#fSh)"><rect x="20" y="-15" width="104" height="33" rx="5" fill="#e3b169" stroke="#a26c2a" stroke-width="1"/></g><rect x="24" y="-11.5" width="96" height="26" rx="3.5" fill="#f3d59b"/>` + rep([[32, -6], [44, 9], [58, -8], [70, 10], [86, -7], [98, 9], [112, -5], [108, 10], [36, 3]], ([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1.3" fill="#d49f55" opacity=".8"/>`),
+    () => guindillaH([28, 4], [56, -10], [84, 14], [118, 2], 10),
+    () => anchoaH([32, -3], [58, 7], [84, -9], [112, 0], 9),
+    () => rep([[44, 0], [62, -2], [80, 1], [98, -2]], ([x, y]) => `<g filter="url(#fSh)"><circle cx="${x}" cy="${y}" r="6.6" fill="#8b8f35" stroke="#4d5a14" stroke-width=".8"/></g><circle cx="${x}" cy="${y}" r="5" fill="#b4b45a"/><circle cx="${x}" cy="${y}" r="2.1" fill="#f3d59b" stroke="#4d5a14" stroke-width=".6"/>`),
+  ],
+  bocata: [
+    () => capa('M16 8 C16 4 128 4 128 8 C130 22 118 25 72 25 C26 25 14 22 16 8z', '#d9984a', '#9a6224') + '<path d="M18 8 C30 5 114 5 126 8 C114 12 30 12 18 8z" fill="#f8e6bd"/>',
+    () => rep([...Array(26).keys()], i => `<ellipse cx="${22 + i * 4}" cy="${6 + i * 3 % 4}" rx="3.2" ry="2.3" fill="${i % 3 ? '#8a992f' : '#b9c55a'}" stroke="#56651b" stroke-width=".4"/>`),
+    () => anchoaH([18, 3], [40, -3], [58, 8], [80, 2], 7.5) + anchoaH([66, 3], [86, -3], [104, 8], [128, 2], 7.5),
+    () => guindillaH([20, -3], [44, -9], [62, 4], [86, -3]) + guindillaH([124, -3], [104, -9], [82, 3], [58, -4]),
+    () => capa('M14 -5 C12 -22 34 -27 72 -27 C110 -27 132 -22 130 -5 C112 -8 32 -8 14 -5z', '#dc9c4c', '#9a6224') + rep([38, 62, 86, 108], x => `<path d="M${x - 7} -13 q8 -9 14 -8" fill="none" stroke="#f7ddaa" stroke-width="3" stroke-linecap="round"/>`),
+  ],
+};
+window.capasSVG = (tipo, n) => tipo === 'pepinillo' ? barquita(n) : `<svg viewBox="0 -30 144 60" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible">${CAPAS[tipo].slice(0, n).map(f => f()).join('')}</svg>`;
+window.barquitaSVG = barquita;
 window.gildaSVG = gilda;
 document.querySelectorAll('[data-gilda]').forEach(el => {
   const o = {};

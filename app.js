@@ -2,6 +2,9 @@
 const $app = document.getElementById('app');
 const img = k => `img/${k}.webp`;
 const draw = (g, o) => window.gildaSVG(g, o || {});
+const dib = (r, o) => r.barca ? window.capasSVG(r.barca, o && o.upto != null ? o.upto : r.pasos.length) : draw(r.g, o);
+const nombres = r => r.barca ? r.pasos.map(x => x[0]) : r.g.split('').map(k => PIEZAS[k][0]);
+const FIN = 'Un hilo de aceite de oliva virgen extra y de un solo bocado.';
 const eur = n => n.toFixed(2).replace('.', ',') + ' €';
 const top = (t, back = '#/') => `<div class="top"><a class="back" href="${back}" aria-label="Volver">‹</a><b>${t}</b></div>`;
 const TAG = { imp: 'Imprescindible', rec: 'Recomendado', opt: 'Opcional' };
@@ -14,15 +17,17 @@ const store = {
 
 // Construye los pasos de una receta
 function pasos(r) {
+  if (r.barca) return (r.prep || []).map(t => ({ titulo: 'Prepara', sub: t, upto: 0 }))
+    .concat(r.pasos.map(([titulo, sub], i) => ({ titulo, sub, upto: i + 1 })), { titulo: '¡Lista!', sub: r.fin, upto: r.pasos.length, fin: true });
   const keys = r.g.split('');
   const s = r.prep.map(t => ({ titulo: 'Prepara', sub: t, upto: 0 }));
   keys.forEach((k, i) => {
     let [n, sub] = PIEZAS[k];
-    if (i === 0 && 'or'.includes(k)) sub = 'Hasta el nudo del palillo. ' + sub;
+    if (i === 0) sub = 'Hasta el nudo del palillo. ' + sub;
     if (i === keys.length - 1 && 'or'.includes(k)) sub = 'Cierra la gilda y aprieta un poco.';
     s.push({ titulo: n, sub, upto: i + 1, hi: i });
   });
-  s.push({ titulo: '¡Lista!', sub: (r.extraFin ? r.extraFin + ' ' : '') + 'Un hilo de aceite de oliva virgen extra y de un solo bocado.', upto: keys.length, fin: true });
+  s.push({ titulo: '¡Lista!', sub: (r.extraFin ? r.extraFin + ' ' : '') + (r.fin || FIN), upto: keys.length, fin: true });
   return s;
 }
 
@@ -33,7 +38,7 @@ const V = {
     <div class="wrap">
       <div class="tiles">
         <a class="tile big" href="#/receta/clasica"><div class="draw">${draw('opapo')}</div><div><b>Haz una gilda</b><br><span>La clásica, paso a paso</span></div></a>
-        <a class="tile" href="#/recetas"><div class="ic">📖</div><div><b>Recetas</b><br><span>12 variantes</span></div></a>
+        <a class="tile" href="#/recetas"><div class="ic">📖</div><div><b>Recetas</b><br><span>${RECETAS.length} gildas, ${RECETAS.filter(r => r.chef).length} de chefs</span></div></a>
         <a class="tile" href="#/compra/carrefour"><div class="ic">🛒</div><div><b>Lista de compra</b><br><span>Carrefour o Mercadona</span></div></a>
         <a class="tile" href="#/inventa"><div class="ic">✨</div><div><b>Inventa la tuya</b><br><span>Gilda IBS</span></div></a>
         <a class="tile" href="#/trucos"><div class="ic">✅</div><div><b>Trucos</b><br><span>Y errores típicos</span></div></a>
@@ -45,12 +50,20 @@ const V = {
   },
 
   recetas() {
-    return top('Recetas') + `<div class="wrap">` + RECETAS.map(r => `
+    const fila = r => `
       <a class="card rec" href="#/receta/${r.id}">
-        ${r.foto ? `<img src="${img(r.foto)}" alt="" loading="lazy">` : `<div class="ph" style="padding:4px;">${draw(r.g)}</div>`}
+        ${r.foto ? `<img src="${img(r.foto)}" alt="" loading="lazy">` : `<div class="ph" style="padding:4px;">${dib(r)}</div>`}
         <div><div><span class="num">${r.n}</span><b>${r.nombre}</b></div>
-        <span class="pill">${r.tag}</span><div class="draw">${draw(r.g)}</div></div>
-      </a>`).join('') + `</div>`;
+        ${r.chef ? `<div class="small">${r.chef}</div>` : ''}
+        <span class="pill">${r.tag}</span><div class="draw">${dib(r)}</div></div>
+      </a>`;
+    return top('Recetas') + `<div class="wrap">
+      ${RECETAS.filter(r => !r.chef).map(fila).join('')}
+      <h2 style="margin:26px 0 4px;">De grandes chefs</h2>
+      <p class="small" style="margin-top:0;">Con estrellas Michelin (★), premiadas o de cocineros conocidos. Todas se pueden hacer en casa.</p>
+      ${RECETAS.filter(r => r.chef).map(fila).join('')}
+      <div class="card"><h3>Y tres para probar fuera</h3>${CURIOSIDADES.map(([n, s]) => `<p style="margin:.5em 0;"><b>${n}</b><br><span class="small">${s}</span></p>`).join('')}</div>
+    </div>`;
   },
 
   receta(id) {
@@ -58,11 +71,13 @@ const V = {
     const back = id === 'clasica' ? '#/' : '#/recetas';
     return top(r.nombre, back) + `<div class="wrap">
       ${r.foto ? `<img class="photo" src="${img(r.foto)}" alt="">` : ''}
-      <div class="bigdraw" style="margin-top:12px;">${draw(r.g)}</div>
-      <div class="seq">${r.g.split('').map(k => `<i>${PIEZAS[k][0]}</i>`).join('')}</div>
+      <div class="bigdraw" style="margin-top:12px;">${dib(r)}</div>
+      <div class="seq">${nombres(r).map(n => `<i>${n}</i>`).join('')}</div>
+      ${r.chef ? `<p style="margin-bottom:0;"><b>${r.chef}</b> <span class="pill">${r.tag}</span></p>` : ''}
       <p>${r.desc}</p>
-      <div class="card"><h3>Necesitas (para 1)</h3><ul class="ing">${r.ing.map(i => `<li>${i}</li>`).join('')}</ul></div>
+      <div class="card"><h3>Necesitas (para ${r.para || 1})</h3><ul class="ing">${r.ing.map(i => `<li>${i}</li>`).join('')}</ul></div>
       <div class="tip">💡 ${r.truco}</div>
+      ${r.origen ? `<p class="small">${r.origen} <a href="${r.url}" target="_blank" rel="noopener" style="text-decoration:underline;">Ver fuente</a></p>` : ''}
     </div>
     <div class="nav2"><a class="btn" href="#/paso/${r.id}/0">Empezar paso a paso ›</a></div>`;
   },
@@ -71,7 +86,7 @@ const V = {
     const r = RECETAS.find(x => x.id === id); if (!r) return V.home();
     const s = pasos(r); n = Math.max(0, Math.min(+n || 0, s.length - 1));
     const p = s[n];
-    const d = p.upto === 0 ? `<div style="display:grid;place-items:center;height:100%;font-size:4rem;">🧻</div>` : draw(r.g, { upto: p.upto, hi: p.fin ? undefined : p.hi });
+    const d = p.upto === 0 ? `<div style="display:grid;place-items:center;height:100%;font-size:4rem;">🧻</div>` : dib(r, { upto: p.upto, hi: p.fin ? undefined : p.hi });
     return top(r.nombre, '#/receta/' + r.id) + `<div class="wrap" id="swipe">
       <div class="steps">${s.map((_, i) => `<i class="${i === n ? 'on' : ''}"></i>`).join('')}</div>
       <div class="bigdraw">${d}</div>
@@ -166,6 +181,7 @@ const V = {
     return top('Créditos') + `<div class="wrap small">
       <p><b>Fotos de Wikimedia Commons:</b> portada, Biskuit (CC BY-SA 2.0) · aceitunas, Juan Emilio Prades Bel (CC BY-SA 4.0) · Belarra, Christian Fenske / Gozatu! (CC BY-SA 4.0).</p>
       <p><b>Fotos de producto:</b> colaboradores de Open Food Facts (openfoodfacts.org), CC BY-SA, recortadas. Las marcas pertenecen a sus propietarios.</p>
+      <p><b>Gildas de chefs:</b> cada receta enlaza su fuente. Paco Roncero: Google Arts &amp; Culture. Mano Lenta: Gasteiz Hoy. Disfrutar: Gastronomía &amp; Cía. Esta guía no tiene relación con los chefs ni con sus restaurantes.</p>
       <p><b>Ilustraciones:</b> hechas para esta guía.</p>
       <p>Guía personal, no comercial, hecha como regalo. Diciembre de 2026.</p>
     </div>`;
