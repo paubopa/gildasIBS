@@ -87,7 +87,7 @@ const V = {
         <a class="tile" href="#/compra"><div class="ic">🛒</div><div><b>Lista de compra</b><br><span>Elige gildas y sal a comprar</span></div></a>
         <a class="tile" href="#/inventa"><div class="ic">✨</div><div><b>Inventa la tuya</b><br><span>Gilda IBS</span></div></a>
         <a class="tile" href="#/trucos"><div class="ic">✅</div><div><b>Trucos</b><br><span>Y errores típicos</span></div></a>
-        <a class="tile" href="#/acompana"><div class="ic">🍺</div><div><b>Para beber y picar</b><br><span>Cerveza, txakoli, patatas</span></div></a>
+        <a class="tile" href="#/acompana"><div class="ic">🍺</div><div><b>Para beber y picar</b><br><span>Cerveza, patatas, coca</span></div></a>
         <a class="tile" href="#/librito"><div class="ic">📕</div><div><b>El librito</b><br><span>Léelo en el móvil</span></div></a>
       </div>
     </div>`;
@@ -162,10 +162,9 @@ const V = {
         ${GRUPOS.map(([k, t, q]) => { const l = todas().filter(q); return l.length ? `<section data-g="${k}"><h3>${t}</h3><div class="picks">${l.map(pick).join('')}</div></section>` : ''; }).join('')}
         <p id="nada" hidden>No hay ninguna gilda así. Quita algún filtro.</p>
       </div>
-      <div class="nav2"><a class="btn ${eleg.length ? '' : 'off'}" id="verlista" href="#/compra/carrefour">Ver mi lista (${eleg.length}) ›</a></div>`;
+      <div class="nav2"><a class="btn ${eleg.length ? '' : 'off'}" id="verlista" href="#/compra/gourmet">Ver mi lista (${eleg.length}) ›</a></div>`;
     }
-    const c = tienda === 'mercadona' ? 'm' : 'c'; tienda = c === 'm' ? 'mercadona' : 'carrefour';
-    const nom = c === 'm' ? 'Mercadona' : 'Carrefour', otra = c === 'm' ? 'c' : 'm', onom = c === 'm' ? 'Carrefour' : 'Mercadona';
+    const c = tienda === 'mercadona' ? 'm' : 'g'; tienda = c === 'm' ? 'mercadona' : 'gourmet';
     const done = store.get('compra_' + tienda), mapa = {};
     eleg.forEach(r => LL(r.id).forEach(i => (mapa[i] = mapa[i] || []).push(r.nombre)));
     const todos = Object.keys(ING).filter(i => mapa[i]);
@@ -173,7 +172,7 @@ const V = {
       const x = ING[i], t = x[c], para = mapa[i];
       return `<div class="item ${done[i] ? 'done' : ''}" data-id="${i}">
         <div class="chk">✓</div>
-        <div class="pimg">${t.img ? `<img class="${t.frame ? 'frame' : ''}" src="${img(t.img)}" alt="" loading="lazy">` : `<div class="ico">${icono(i)}</div>`}</div>
+        <div class="pimg">${t.img ? `<img src="${img(t.img)}" alt="" loading="lazy">` : `<div class="ico">${icono(i)}</div>`}</div>
         <div><div class="nm">${x.n}</div>${t.no ? '' : `<div class="mk">${t.m}</div>`}
         <div class="al">${t.alt || ''}</div>
         ${(t.no || t.duda) && x.otro ? `<div class="al"><b>${t.no ? 'Dónde' : 'Si no'}:</b> ${x.otro}</div>` : ''}
@@ -181,19 +180,15 @@ const V = {
         ${para ? `<div class="al">Para: ${para.length > 3 ? para.length + ' de tus gildas' : para.join(', ')}</div>` : ''}</div>
       </div>`;
     };
-    const si = todos.filter(i => !ING[i][c].no && !ING[i][c].duda), duda = todos.filter(i => ING[i][c].duda), no = todos.filter(i => ING[i][c].no);
-    const nada = no.filter(i => ING[i][otra].no), alli = no.filter(i => !ING[i][otra].no);
-    const extra = PICAR.split(' ').filter(i => !mapa[i]);
-    const total = si.concat(duda).reduce((s, i) => s + (ING[i][c].p || 0), 0), sin = si.concat(duda).filter(i => !ING[i][c].p).length;
     const caja = (t, s, l) => l.length ? `<div class="sec">${t}</div>${s ? `<p class="small" style="margin-top:0;">${s}</p>` : ''}${l.map(row).join('')}` : '';
+    const total = l => { const con = l.filter(i => ING[i][c].p), sin = l.length - con.length;
+      return con.length ? `<div class="total"><span>Total aproximado</span><span>≈ ${eur(con.reduce((s, i) => s + ING[i][c].p, 0))}</span></div>${sin ? `<p class="small" style="text-align:right;">Sin contar ${sin} ${sin === 1 ? 'producto' : 'productos'} sin precio</p>` : ''}` : ''; };
+    const extra = PICAR.split(' ').filter(i => !mapa[i]), es = q => todos.filter(i => q(ING[i][c]));
     return top('Lista de la compra', '#/compra') + `<div class="wrap">
-      <div class="tabs"><a href="#/compra/carrefour" class="${c === 'c' ? 'on' : ''}">Carrefour</a><a href="#/compra/mercadona" class="${c === 'm' ? 'on' : ''}">Mercadona</a></div>
-      <p class="small">Para ${eleg.length === 1 ? 'una gilda: ' + eleg[0].nombre : eleg.length + ' gildas'}. <a href="#/compra" style="text-decoration:underline;">Cambiar</a><br>Toca un producto para tacharlo. Los productos y precios (dic. 2026) pueden cambiar según la tienda.</p>
-      ${caja('En ' + nom, '', si)}
-      ${caja('Puede que no lo tengan', 'Mira en la tienda. Si no está, abajo te digo dónde.', duda)}
-      ${caja('Solo en ' + onom, '', alli)}
-      ${caja('Ni en Carrefour ni en Mercadona', 'No lo hemos encontrado en ninguno de los dos. Hay que comprarlo en otro sitio.', nada)}
-      ${total ? `<div class="total"><span>Con precio</span><span>≈ ${eur(total)}</span></div>${sin ? `<p class="small" style="text-align:right;">Faltan por sumar ${sin} ${sin === 1 ? 'producto' : 'productos'} sin precio</p>` : ''}` : ''}
+      <div class="tabs"><a href="#/compra/gourmet" class="${c === 'g' ? 'on' : ''}">Gourmet</a><a href="#/compra/mercadona" class="${c === 'm' ? 'on' : ''}">Mercadona</a></div>
+      <p class="small">Para ${eleg.length === 1 ? 'una gilda: ' + eleg[0].nombre : eleg.length + ' gildas'}. <a href="#/compra" style="text-decoration:underline;">Cambiar</a><br>Toca un producto para tacharlo. Los precios son aproximados (dic. 2026).</p>
+      ${c === 'g' ? caja('🎁 Viene en tu regalo', '', es(t => t.regalo)) + caja('Lo que falta', 'En tiendas gourmet, mercados o cualquier buen súper.', es(t => !t.regalo)) + total(es(t => !t.regalo))
+        : caja('En Mercadona', '', es(t => !t.no && !t.duda)) + caja('Puede que no lo tengan', 'Mira en la tienda.', es(t => t.duda)) + caja('Mercadona no lo tiene', '', es(t => t.no)) + total(es(t => !t.no))}
       <details class="card" style="margin-top:14px;"><summary><b>Para beber y picar</b></summary><div style="margin-top:10px;">${extra.map(row).join('')}</div></details>
       <button class="btn light" id="reset">Desmarcar todo</button>
     </div>`;
@@ -228,17 +223,16 @@ const V = {
   },
 
   acompana() {
-    const p = (im, t, s) => `<div class="card rec"><div class="pimg" style="width:70px;height:70px;"><img src="${img(im)}" alt=""></div><div><b>${t}</b><div class="small">${s}</div></div></div>`;
+    const p = (im, t, s) => `<div class="card rec prod"><div class="pimg"><img src="${img(im)}" alt=""></div><div><b>${t}</b><div class="small">${s}</div></div></div>`;
     return top('Para beber y picar') + `<div class="wrap">
-      <h2>Para beber</h2>
-      ${p('b_estrella', 'Estrella Galicia Especial', 'La cerveza de la gilda clásica. Muy fría, en vaso fino y sin mucha espuma. La malta contrasta la sal; las burbujas limpian la boca.')}
-      ${p('b_txakoli', 'Txakoli', 'El blanco vasco, ácido y con aguja. La pareja natural en Donostia. Txomin Etxaniz, Ameztoi o Gaintza.')}
-      <div class="card"><b>Otras opciones</b><div class="small">Vermut rojo con hielo y naranja · Manzanilla de Sanlúcar bien fría · Sidra natural · Para la de boquerón, una radler; para queso, una IPA suave.</div></div>
+      <h2>Lo mejor: una cerveza bien fría</h2>
+      ${p('g_alhambra', 'Alhambra Reserva 1925', 'La verde, de Granada. Muy fría y en vaso fino. Las burbujas limpian la boca y la malta suaviza la sal de la anchoa.')}
+      <div class="card"><b>También van bien</b><div class="small"><b>Vermut rojo</b>, con hielo y una rodaja de naranja.<br><b>Sidra natural</b>, muy fresca.<br><b>Txakoli</b>, el blanco vasco, ácido y con un poco de aguja.</div></div>
       <h2 style="margin-top:20px;">Para picar</h2>
-      ${p('p_bonilla', 'Patatas Bonilla a la Vista', 'Fritas en aceite de oliva. Si no hay: San Nicasio o Torres.')}
-      ${p('p_almendras', 'Almendra marcona frita', 'Un bol al lado de la tabla.')}
-      ${p('p_berberechos', 'Berberechos al natural', 'Lata abierta, unas gotas de salsa Espinaler y pimienta negra.')}
-      ${p('p_espinaler', 'Salsa Espinaler', 'La de las bodegas de Barcelona a la hora del vermut.')}
+      ${p('g_bonilla', 'Patatas Bonilla a la Vista', 'Fritas en aceite de oliva, con sal marina. Ponlas en un bol aparte, para que no se mojen.')}
+      ${p('g_almendras', 'Almendras fritas Hernández', 'Un bol pequeño al lado de la tabla.')}
+      ${p('g_aurora', 'Coca de Aurora', 'Coca de mollitas: salada, fina y muy crujiente. Lleva harina, aceite de oliva virgen extra, vino y sal.')}
+      <div class="card"><b>Si quieres poner algo más</b><div class="small">Berberechos al natural con unas gotas de salsa Espinaler, mejillones en escabeche, un poco de queso o pan crujiente.</div></div>
     </div>`;
   },
 
@@ -336,13 +330,13 @@ $app.addEventListener('click', e => {
   }
   const it = e.target.closest('.item');
   if (it) {
-    const t = location.hash.split('/')[2] || 'carrefour', k = 'compra_' + t, d = store.get(k);
+    const t = location.hash.split('/')[2] === 'mercadona' ? 'mercadona' : 'gourmet', k = 'compra_' + t, d = store.get(k);
     d[it.dataset.id] = !d[it.dataset.id]; store.set(k, d);
     it.classList.toggle('done', d[it.dataset.id]); return;
   }
   const ch = e.target.closest('.choice button');
   if (ch) { const s = store.get('inventa'); s[ch.dataset.k] = ch.dataset.v; store.set('inventa', s); const y = scrollY; route(); scrollTo(0, y); return; }
-  if (e.target.id === 'reset') { const t = location.hash.split('/')[2] || 'carrefour'; store.set('compra_' + t, {}); route(); }
+  if (e.target.id === 'reset') { const t = location.hash.split('/')[2] === 'mercadona' ? 'mercadona' : 'gourmet'; store.set('compra_' + t, {}); route(); }
 });
 
 // Deslizar el dedo en el paso a paso
