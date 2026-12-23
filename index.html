@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#2e3a1f">
 <title>Gildas · guía de bolsillo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AB%92%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gildas">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root { --verde:#2e3a1f; --oliva:#6b8e23; --crema:#faf8f2; --linea:#e7e3d6; --gris:#6b6b63; --rojo:#b2382b; --amarillo:#f2c94c; }
@@ -122,13 +127,22 @@ summary { cursor:pointer; }
 .choice { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px; }
 .choice button { border:1px solid var(--linea); background:#fff; border-radius:20px; padding:9px 14px; font-family:inherit; font-size:.95rem; cursor:pointer; }
 .choice button.on { background:var(--verde); color:#fff; border-color:var(--verde); }
+.mesa { position:sticky; top:65px; z-index:4; background:rgba(250,248,242,.97); padding:10px 14px 6px; border-bottom:1px solid var(--linea); } .mesa .bigdraw { height:156px; } .mesa .bigdraw p { text-align:center; padding-top:46px; margin:0; } .mesa .small { margin:6px 2px 0; }
+.orden { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; margin-top:8px; } .orden button, .orden b { height:46px; border-radius:12px; padding:5px; border:2px solid var(--linea); background:#fff; min-width:0; cursor:pointer; } .orden b { border-style:dashed; background:none; } .orden button.on { border-color:var(--oliva); background:#eaf1d6; }
+.mueve { display:grid; grid-template-columns:52px 1fr 52px; gap:6px; margin-top:6px; } .mueve button { height:40px; border-radius:12px; border:1px solid var(--linea); background:#fff; font:600 .88rem Inter, sans-serif; color:var(--verde); cursor:pointer; } .mueve button:disabled { opacity:.3; }
+.regla i.on { background:var(--oliva); color:#fff; }
+.piezas { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin:6px 0 16px; } .piezas button { border:1px solid var(--linea); background:#fff; border-radius:14px; padding:8px 3px 6px; font:600 .7rem/1.15 Inter, sans-serif; color:#222; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:5px; min-height:88px; }
+.piezas i { width:46px; height:46px; flex:none; } .piezas button:active { background:#eaf1d6; } .piezas button:disabled { opacity:.35; }
+.tile.insta { grid-column:span 2; min-height:0; flex-direction:row; justify-content:flex-start; align-items:center; gap:14px; }
+.paso { display:grid; grid-template-columns:58px 1fr; gap:14px; align-items:center; } .pic { width:58px; height:58px; border-radius:14px; background:#eef4ff; padding:11px; } .pic img { width:58px; height:58px; margin:-11px; border-radius:13px; display:block; }
 .small { font-size:.85rem; color:var(--gris); }
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script src="gilda_draw.js?v=8"></script>
-<script src="data.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="dibujos.js?v=9"></script>
+<script src="gilda_draw.js?v=9"></script>
+<script src="data.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

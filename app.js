@@ -17,14 +17,19 @@ const store = {
 // Gildas inventadas: se guardan como { id: { nombre, g } } y aquí se convierten en recetas completas
 function mias() {
   return Object.entries(store.get('mias')).map(([id, x]) => {
-    const ks = x.g.split(''), uni = [...new Set(ks)], nom = k => ING[PIEZA_ING[k]].n.toLowerCase();
-    const dados = uni.filter(k => 'njqtB'.includes(k)), prep = ['Escúrrelo todo y sécalo con papel.'];
+    const ks = x.g.split(''), uni = [...new Set(x.g.replace(/P/g, 'p'))], nom = k => ING[PIEZA_ING[k]].n.toLowerCase(), hay = l => uni.filter(k => l.includes(k));
+    const dados = hay('njqtBH12Y'), prep = ['Escúrrelo todo y sécalo con papel.'];
     if (dados.length) prep.push('Corta en dados: ' + dados.map(nom).join(', ') + '.');
-    if (uni.includes('g')) prep.push('Saca cintas del pepinillo con un pelador y enróllalas.');
-    if (uni.includes('h')) prep.push('Cuece los huevos de codorniz 4 minutos, enfríalos y pélalos.');
+    if (hay('g').length) prep.push('Saca cintas del pepinillo con un pelador y enróllalas.');
+    if (hay('h').length) prep.push('Cuece los huevos de codorniz 4 minutos, enfríalos y pélalos.');
+    if (hay('E').length) prep.push('Cuece las puntas de espárrago verde 3 minutos y enfríalas en agua con hielo.');
+    if (hay('N').length) prep.push('Encurte la cebolla roja: 30 minutos en vinagre, con una pizca de sal y otra de azúcar.');
+    if (hay('W').length) prep.push('Corta el chorizo en rodajas de 1 cm.');
+    if (hay('3').length) prep.push('Haz bolitas de melón con un sacabolas, o córtalo en dados.');
+    if (hay('4').length) prep.push('Quita el hueso a los dátiles.');
     return { id, mia: 1, n: '✎', nombre: esc(x.nombre), tag: 'Creada por mí', g: x.g, prep, dif: prep.length > 1 ? 2 : 1,
-      desc: 'Una gilda inventada por ti.', ing: uni.map(k => { const c = ks.filter(z => z === k).length; return PIEZAS[k][0] + (c > 1 ? ' × ' + c : ''); }).concat('Aceite de oliva virgen extra'),
-      truco: 'Haz una y pruébala antes de montar muchas.', lleva: uni.map(k => PIEZA_ING[k]).join(' ') + ' aove pal' };
+      desc: 'Una gilda inventada por ti.', ing: uni.map(k => { const c = ks.filter(z => z === k || k === 'p' && z === 'P').length; return PIEZAS[k][0] + (c > 1 ? ' × ' + c : ''); }).concat('Aceite de oliva virgen extra'),
+      truco: ks.length > 5 ? 'Con seis piezas usa un palillo de 12 a 15 cm. Son dos bocados.' : 'Haz una y pruébala antes de montar muchas.', lleva: uni.map(k => PIEZA_ING[k]).join(' ') + ' aove pal' };
   });
 }
 const todas = () => RECETAS.concat(mias());
@@ -61,13 +66,15 @@ function barra() {
 let pide = 0;
 function pideFotos() {
   if (window.FOTO || pide) return;
-  pide = 1; const e = document.createElement('script'); e.src = 'fotos.js?v=8';
+  pide = 1; const e = document.createElement('script'); e.src = 'fotos.js?v=9';
   e.onload = () => document.querySelectorAll('img[data-foto]').forEach(x => { x.src = window.FOTO[x.dataset.foto]; });
   e.onerror = () => { pide = 0; }; document.head.appendChild(e);
 }
 const NADA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const foto = k => `<img data-foto="${k}" src="${window.FOTO ? window.FOTO[k] : NADA}" alt="">`;
-const icono = i => ING[i].k ? window.piezaSVG(ING[i].k) : `<span>${ING[i].e}</span>`;
+const icono = i => window.piezaSVG(ING[i].k || i);
+// Abierta desde el icono de la pantalla de inicio
+const instalada = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const top = (t, back = '#/') => `<div class="top"><a class="back" href="${back}" aria-label="Volver">‹</a><b>${t}</b></div>`;
 
 // Construye los pasos de una receta
@@ -99,6 +106,7 @@ const V = {
         <a class="tile" href="#/trucos"><div class="ic">✅</div><div><b>Trucos</b><br><span>Y errores típicos</span></div></a>
         <a class="tile" href="#/acompana"><div class="ic">🍺</div><div><b>Para beber y picar</b><br><span>Cerveza, patatas, coca</span></div></a>
         <a class="tile" href="#/librito"><div class="ic">📕</div><div><b>El librito</b><br><span>Léelo en el móvil</span></div></a>
+        ${instalada() ? '' : `<a class="tile insta" href="#/instalar"><div class="ic">📲</div><div><b>Ponla en tu iPhone</b><br><span>Con su icono, como una app</span></div></a>`}
       </div>
     </div>`;
   },
@@ -132,7 +140,7 @@ const V = {
       <p>${nivel(r)}</p>
       <p>${r.desc}</p>
       <div class="card"><h3>Necesitas (para ${r.para || 1})</h3><ul class="ing">${r.ing.map(i => `<li>${i}</li>`).join('')}</ul></div>
-      ${ch.yt ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${ch.yt}" title="${ch.pie}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="small">${ch.pie}</p>` : ''}
+      ${ch.yt ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${ch.yt}" title="${ch.pie}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="small">${ch.pie} <a href="https://www.youtube.com/watch?v=${ch.yt}" target="_blank" rel="noopener" style="text-decoration:underline;">Abrir en YouTube</a></p>` : ''}
       ${ch.post ? `<div class="vid ig"><iframe src="https://www.instagram.com/${ch.post}/embed/" title="${ch.pie}" loading="lazy" allowfullscreen></iframe></div><p class="small">${ch.pie} <a href="https://www.instagram.com/${ch.post}/" target="_blank" rel="noopener" style="text-decoration:underline;">Abrir en Instagram</a></p>` : ''}
       ${ch.ver ? `<a class="btn light" style="margin-bottom:14px;" href="${ch.verUrl || r.url}" target="_blank" rel="noopener">${ch.verUrl ? '▶️' : '📷'} ${ch.ver}</a>` : ''}
       <div class="tip">💡 ${r.truco}</div>
@@ -146,7 +154,7 @@ const V = {
     const r = todas().find(x => x.id === id); if (!r) return V.home();
     const s = pasos(r); n = Math.max(0, Math.min(+n || 0, s.length - 1));
     const p = s[n];
-    const d = p.upto === 0 ? `<div style="display:grid;place-items:center;height:100%;font-size:4rem;">🧻</div>` : dib(r, { upto: p.upto, hi: p.fin ? undefined : p.hi });
+    const d = p.upto === 0 ? `<div style="display:grid;place-items:center;height:100%;"><div style="width:120px;height:150px;">${window.piezaSVG('_pap')}</div></div>` : dib(r, { upto: p.upto, hi: p.fin ? undefined : p.hi });
     return top(r.nombre, '#/receta/' + r.id) + `<div class="wrap" id="swipe">
       <div class="steps">${s.map((_, i) => `<i class="${i === n ? 'on' : ''}"></i>`).join('')}</div>
       <div class="bigdraw">${d}</div>
@@ -211,21 +219,41 @@ const V = {
   },
 
   inventa() {
-    const sel = Object.assign({ verde: 'o', salado: 'a', acido: 'p', extra: '' }, store.get('inventa'));
-    const g = sel.verde + sel.acido + sel.salado + sel.extra + sel.verde;
-    const grupo = (k, t) => `<h3>${t}</h3><div class="choice">${COMBINA[k].map(([c, n]) => `<button data-k="${k}" data-v="${c}" class="${sel[k] === c ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-    return top('Inventa la tuya') + `<div class="wrap">
-      <h2>Gilda IBS</h2>
-      <p class="small">La regla: algo <b>salado</b>, algo <b>ácido</b> y algo <b>verde</b>, y que quepa en un bocado.</p>
-      <div class="bigdraw" style="height:170px;">${draw(g)}</div>
-      <div class="seq">${g.split('').map(k => `<i>${PIEZAS[k][0]}</i>`).join('')}</div>
-      ${grupo('verde', '1 · Algo verde')}${grupo('acido', '2 · Algo ácido')}${grupo('salado', '3 · Algo salado')}${grupo('extra', '4 · Un extra')}
-      <h3>5 · Ponle nombre</h3>
-      <input id="nommia" maxlength="28" placeholder="Mi gilda" value="${esc(sel.nombre || '')}" aria-label="Nombre de tu gilda">
+    const st = store.get('inventa'), g = st.g == null ? 'opapo' : st.g, ks = g.split(''), sel = ks[st.sel] ? st.sel : -1, lleno = ks.length >= MAX_PIEZAS;
+    const tiene = l => ks.some(k => COMBINA[l].some(c => c[0] === k.replace('P', 'p')));
+    const regla = [['salado', 'Salado'], ['acido', 'Ácido'], ['verde', 'Verde']].map(([k, t]) => `<i class="${tiene(k) ? 'on' : ''}">${tiene(k) ? '✓ ' : ''}${t}</i>`).join('');
+    const grupo = (k, t) => `<h3>${t}</h3><div class="piezas">${COMBINA[k].map(([c, n]) => `<button data-mete="${c}" ${lleno ? 'disabled' : ''}><i>${window.piezaSVG(c)}</i><span>${n}</span></button>`).join('')}</div>`;
+    return top('Inventa la tuya') + `<div class="mesa">
+        <div class="bigdraw">${g ? draw(g) : '<p class="small">Toca un ingrediente para empezar.</p>'}</div>
+        <div class="orden">${ks.map((k, i) => `<button data-sel="${i}" class="${i === sel ? 'on' : ''}" aria-label="${PIEZAS[k][0]}">${window.piezaSVG(k)}</button>`).join('')}${'<b></b>'.repeat(MAX_PIEZAS - ks.length)}</div>
+        ${sel >= 0 ? `<div class="mueve"><button data-mueve="-1" ${sel ? '' : 'disabled'} aria-label="Mover a la izquierda">‹</button><button data-mueve="0">Quitar ${PIEZAS[ks[sel]][0].toLowerCase()}</button><button data-mueve="1" ${sel < ks.length - 1 ? '' : 'disabled'} aria-label="Mover a la derecha">›</button></div>`
+          : `<p class="small">${lleno ? '<b>Completa: 6 de 6.</b> Toca una pieza para moverla o quitarla.' : `<b>${ks.length} de ${MAX_PIEZAS}.</b> Toca una pieza de arriba para moverla o quitarla.`}</p>`}
+      </div>
+      <div class="wrap">
+      <div class="seq regla">${regla}</div>
+      <p class="small" style="margin-top:0;">Una buena gilda lleva algo salado, algo ácido y algo verde. Lo demás, a tu gusto. <a id="vacia" style="text-decoration:underline;font-weight:600;cursor:pointer;">Empezar de cero</a></p>
+      ${grupo('verde', 'Algo verde')}${grupo('acido', 'Algo ácido')}${grupo('salado', 'Algo salado')}${grupo('extra', 'Un extra')}
+      <h3 style="margin-top:22px;">Ponle nombre</h3>
+      <input id="nommia" maxlength="28" placeholder="Mi gilda" value="${esc(st.nombre || '')}" aria-label="Nombre de tu gilda">
       <div class="tip" id="guardada" hidden></div>
       <p class="small">Se guarda solo en este móvil. ✍️ Si es de las buenas, apúntala también en la página “Gilda IBS” del librito.</p>
     </div>
-    <div class="nav2"><button class="btn" id="guarda" data-g="${g}">＋ Añadir a la lista</button></div>`;
+    <div class="nav2"><button class="btn ${g ? '' : 'off'}" id="guarda" data-g="${g}">＋ Guardar mi gilda</button></div>`;
+  },
+
+  instalar() {
+    const p = (n, ic, t, s) => `<div class="card paso"><div class="pic">${ic}</div><div><b>${n}. ${t}</b><div class="small">${s}</div></div></div>`;
+    const sv = x => `<svg viewBox="0 0 32 32" fill="none" stroke="#0a7aff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${x}</svg>`;
+    return top('Ponla en tu iPhone') + `<div class="wrap">
+      ${instalada() ? '<div class="tip" style="margin-bottom:12px;">✓ Ya la tienes instalada.</div>' : ''}
+      <p>Así tendrás la app con su icono en la pantalla de inicio. No ocupa casi nada y no hay que descargar nada de la App Store.</p>
+      ${p(1, sv('<circle cx="16" cy="16" r="12"/><path d="M21 11l-3 7-7 3 3-7z"/>'), 'Abre esta página en Safari', 'Si has llegado desde el QR, ya estás en Safari.')}
+      ${p(2, sv('<path d="M11 12H8v15h16V12h-3M16 20V4M11 9l5-5 5 5"/>'), 'Toca Compartir', 'Es el cuadrado con una flecha hacia arriba. ¿No lo ves? Toca antes los tres puntos <b>···</b>')}
+      ${p(3, sv('<rect x="5" y="5" width="22" height="22" rx="5"/><path d="M16 11v10M11 16h10"/>'), 'Añadir a pantalla de inicio', 'Baja por la lista hasta encontrarlo. Si no sale, toca “Ver más”.')}
+      ${p(4, '<img src="icon-180.png" alt="">', 'Toca Añadir', 'Ya tienes el icono de Gildas junto a tus otras apps.')}
+      <div class="tip">💡 Instálala antes de guardar tus gildas: las que guardes en Safari no pasan solas al icono.</div>
+      <div class="card" style="margin-top:14px;"><b>¿Tienes Android?</b><div class="small">En Chrome, toca los tres puntos <b>⋮</b> y después “Añadir a pantalla de inicio”.</div></div>
+    </div>`;
   },
 
   trucos(n) {
@@ -322,7 +350,7 @@ $app.addEventListener('click', e => {
     let id = ya, i = 1; while (!id) { if (!m['mia' + i]) id = 'mia' + i; i++; }
     const nombre = document.getElementById('nommia').value.trim() || (ya ? m[ya].nombre : 'Mi gilda ' + id.slice(3));
     m[id] = { nombre, g }; s[id] = true; store.set('mias', m); store.set('gildas_sel', s);
-    const x = store.get('inventa'); delete x.nombre; store.set('inventa', x); document.getElementById('nommia').value = '';
+    const x = store.get('inventa'); delete x.nombre; delete x.sel; store.set('inventa', x); document.getElementById('nommia').value = '';
     const av = document.getElementById('guardada'); av.hidden = false;
     av.innerHTML = store.get('mias')[id] ? `✓ <b>${esc(nombre)}</b> está en “Creadas por mí” y en tu lista de la compra.<br><a href="#/receta/${id}">Ver receta</a> · <a href="#/compra">Ver lista</a>` : 'Este navegador no deja guardar. Prueba fuera del modo privado.';
     av.scrollIntoView({ block: 'center' }); return;
@@ -350,8 +378,18 @@ $app.addEventListener('click', e => {
     d[it.dataset.id] = !d[it.dataset.id]; store.set(k, d);
     it.classList.toggle('done', d[it.dataset.id]); return;
   }
-  const ch = e.target.closest('.choice button');
-  if (ch) { const s = store.get('inventa'); s[ch.dataset.k] = ch.dataset.v; store.set('inventa', s); const y = scrollY; route(); scrollTo(0, y); return; }
+  // Inventa: meter, elegir, mover o quitar piezas
+  const mete = e.target.closest('[data-mete]'), sl = e.target.closest('[data-sel]'), mv = e.target.closest('[data-mueve]');
+  if (mete || sl || mv || e.target.id === 'vacia') {
+    const s = store.get('inventa'); let ks = (s.g == null ? 'opapo' : s.g).split('');
+    if (mete) { if (ks.length < MAX_PIEZAS) ks.push(mete.dataset.mete); delete s.sel; }
+    else if (sl) { const i = +sl.dataset.sel; if (s.sel === i) delete s.sel; else s.sel = i; }
+    else if (mv) { const d = +mv.dataset.mueve, i = s.sel, [k] = ks.splice(i, 1); if (d) { ks.splice(i + d, 0, k); s.sel = i + d; } else delete s.sel; }
+    else { ks = []; delete s.sel; }
+    // Las guindillas miran una a cada lado
+    let n = 0; s.g = ks.map(k => 'pP'.includes(k) ? (n++ % 2 ? 'P' : 'p') : k).join('');
+    store.set('inventa', s); const y = scrollY; route(); scrollTo(0, y); return;
+  }
   if (e.target.id === 'reset') { const t = location.hash.split('/')[2] === 'mercadona' ? 'mercadona' : 'gourmet'; store.set('compra_' + t, {}); route(); }
 });
 
