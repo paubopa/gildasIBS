@@ -14,12 +14,15 @@ document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style=
   <linearGradient id="gStick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9cf98"/><stop offset=".3" stop-color="#f7e6bf"/><stop offset=".62" stop-color="#d3ac6c"/><stop offset="1" stop-color="#97713c"/></linearGradient>
   <filter id="fSh" x="-20%" y="-60%" width="140%" height="260%"><feDropShadow dx=".5" dy="1.1" stdDeviation=".9" flood-color="#2b220e" flood-opacity=".34"/></filter></defs></svg>`);
 
+// ¿Esta pieza va con el dibujo anterior?
+const V = window.ANTES, viejo = k => !!V && ((window.ESTILO || {}).antes || []).includes(k === 'P' ? 'p' : k === '6' ? 'R' : k);
 const SC = { E: .62, I: .62, F: .92, 5: .92, X: .92, D: .95 };   // piezas que van algo más pequeñas en el palillo
 const ANCHO = { p: 12, P: 12, k: 13.5, x: 24 };                   // las que cuelgan o tienen rabito
 const esc = k => SC[k] || 1;
-const ancho = k => ANCHO[k] || (D[k][6] - D[k][4]) * esc(k);
+const ancho = k => viejo(k) && V.W[k] ? V.W[k] + 1.6 : ANCHO[k] || (D[k][6] - D[k][4]) * esc(k);
 const medio = k => ANCHO[k] ? 0 : (D[k][6] + D[k][4]) / 2 * esc(k);
 function item(k, x) {
+  if (viejo(k)) return V.item(k, x);
   if (k === 'x') return `<rect x="${x - 11}" y="-13" width="22" height="26" rx="5" fill="#fff" stroke="#6f8f2f" stroke-width=".8" stroke-dasharray="2.5 1.8"/>
     <text x="${x}" y="4.5" text-anchor="middle" font-family="Fraunces, serif" font-size="12" fill="#6f8f2f">?</text>`;
   if (k === '6') return im('R', x - medio(k), 0) + im('_aol', x, 0, 1.3);
@@ -35,7 +38,7 @@ function gilda(items, opts = {}) {
   const keys = items.split(''), gap = 1, p = k => 'pP'.includes(k);
   let x = 18; const pos = keys.map(k => { const w = ancho(k), c = x + w / 2; x += w + gap; return c; });
   const end = x + 6, n = opts.upto == null ? keys.length : opts.upto;
-  let s = stick(end);
+  let s = viejo('palillo') ? V.stick(4, end) : stick(end);
   if (opts.hi != null && opts.hi < n) { const w = ancho(keys[opts.hi]); s = `<rect x="${pos[opts.hi] - w / 2 - 4}" y="${p(keys[opts.hi]) ? -36 : -23}" width="${w + 8}" height="${p(keys[opts.hi]) ? 74 : 46}" rx="8" fill="#f2c94c" opacity=".34"/>` + s; }
   keys.map((k, i) => i).slice(0, n).sort((a, b) => p(keys[a]) - p(keys[b])).forEach(i => { s += item(keys[i], pos[i]); });
   const hasP = keys.some(p);
@@ -91,10 +94,10 @@ const CAPAS = {
   ],
 };
 const VB = { pepinillo: '4 -28 136 56', gordal: '0 -40 144 72', plato: '6 -29 132 62', tosta: '10 -26 124 52', coca: '10 -26 124 52', bocata: '8 -34 128 62' };
-window.capasSVG = (tipo, n) => `<svg viewBox="${VB[tipo]}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible">${CAPAS[tipo].slice(0, n).map(f => f()).join('')}</svg>`;
+window.capasSVG = (tipo, n) => viejo(tipo) ? V.capas(tipo, n) : `<svg viewBox="${VB[tipo]}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible">${CAPAS[tipo].slice(0, n).map(f => f()).join('')}</svg>`;
 window.gildaSVG = gilda;
 // Un dibujo suelto: letra de pieza o nombre de ingrediente
-window.piezaSVG = k => { k = D[k + '_'] ? k + '_' : k; const d = D[k], w = d[6] - d[4], h = d[7] - d[5], l = Math.max(w, h) * 1.1;
+window.piezaSVG = k => { if (viejo(k)) return V.pieza(k); k = D[k + '_'] ? k + '_' : k; const d = D[k], w = d[6] - d[4], h = d[7] - d[5], l = Math.max(w, h) * 1.1;
   return `<svg viewBox="${d[4] + w / 2 - l / 2} ${d[5] + h / 2 - l / 2} ${l} ${l}" style="width:100%;height:100%;overflow:visible">${im(k, 0, 0)}</svg>`; };
 document.querySelectorAll('[data-gilda]').forEach(el => {
   const o = {};

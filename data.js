@@ -259,18 +259,18 @@ const RECETAS = [
     prep: ['Corta el pimiento en dos tiras y enróllalas.', 'Seca bien el langostino, el pimiento y la mozzarella.'],
     truco: 'La guindilla va rodeando el langostino por fuera: pínchala por las dos puntas.', fin: 'Un hilo de aceite de oliva. Es larga: cómela en dos bocados.' },
 
-  // ---- Solo con lo que viene en la cesta
-  { id: 'almendra', n: 30, cesta: 1, nombre: 'Boquerón y almendra', tag: 'crujiente', g: 'obpbo',
+  // ---- Cuatro más
+  { id: 'almendra', n: 30, mas: 1, nombre: 'Boquerón y almendra', tag: 'crujiente', g: 'obpbo',
     desc: 'Dos boquerones, una guindilla y almendra picada por encima. Fresca y crujiente a la vez.',
     ing: ['2 aceitunas', '2 boquerones en vinagre', '1 guindilla', '2 almendras fritas', 'Aceite de oliva virgen extra'],
     prep: ['Seca los boquerones y la guindilla con papel.', 'Pica las almendras con un cuchillo, en trocitos.'],
     truco: 'La almendra, al final: si espera, se ablanda.', fin: 'Un hilo de aceite y la almendra picada por encima. De un solo bocado.' },
-  { id: 'rollitocesta', n: 31, cesta: 1, nombre: 'Rollito con guindilla', tag: 'en espiral', g: '6p6',
+  { id: 'rollitoguin', n: 31, mas: 1, nombre: 'Rollito con guindilla', tag: 'en espiral', g: '6p6',
     desc: 'Cada boquerón abraza una aceituna, con la guindilla en medio. La más bonita de la tabla.',
     ing: ['2 aceitunas', '2 boquerones en vinagre', '1 guindilla', 'Aceite de oliva virgen extra'],
     prep: ['Seca los boquerones con papel.', 'Enrolla cada boquerón alrededor de una aceituna, con la piel hacia fuera.'],
     truco: 'Pincha por donde acaba el boquerón: así el rollito no se abre.' },
-  { id: 'cocagilda', n: 32, cesta: 1, nombre: 'Gilda sobre coca', tag: 'sin palillo', barca: 'tosta',
+  { id: 'cocagilda', n: 32, mas: 1, nombre: 'Gilda sobre coca', tag: 'sin palillo', barca: 'tosta',
     desc: 'Los tres ingredientes de la clásica sobre un trozo de coca de Aurora. Cruje y no hace falta palillo.',
     ing: ['1 trozo de coca de Aurora', '1 guindilla', '1 anchoa', '2 aceitunas', 'Aceite de oliva virgen extra'],
     prep: ['Seca la guindilla y quítale el rabito.', 'Corta las aceitunas en rodajas.'],
@@ -281,7 +281,7 @@ const RECETAS = [
       ['Aceituna', 'Unas rodajas por encima.'],
     ],
     truco: 'Usa el aceite de la propia lata de anchoas: tiene mucho sabor.', fin: 'Unas gotas de aceite y a la boca enseguida, que la coca se ablanda.' },
-  { id: 'cocamatri', n: 33, cesta: 1, nombre: 'Coca matrimonio', tag: 'sin palillo', barca: 'coca',
+  { id: 'cocamatri', n: 33, mas: 1, nombre: 'Coca matrimonio', tag: 'sin palillo', barca: 'coca',
     desc: 'Anchoa y boquerón juntos sobre coca de Aurora, con guindilla en rodajitas.',
     ing: ['1 trozo de coca de Aurora', '1 boquerón en vinagre', '1 anchoa', '½ guindilla', 'Aceite de oliva virgen extra'],
     prep: ['Seca muy bien el boquerón y la guindilla.', 'Corta la guindilla en rodajitas.'],
@@ -293,22 +293,6 @@ const RECETAS = [
     ],
     truco: 'Seca el boquerón más que nunca: su vinagre ablanda la coca.', fin: 'Unas gotas de aceite y un trago de cerveza.' },
 ];
-
-// Lo que viene en la cesta, y lo que la coca de Aurora puede sustituir
-const CESTA = 'anch boq guin acei aove cerv pat alm coca'.split(' ');
-const CAMBIO = { pan: 'coca', tost: 'coca' };
-// Para qué sirve cada cosa de la cesta
-const PAPEL = {
-  anch: ['Pone la sal', 'Son grandes, de la pesca de primavera y fileteadas a mano. Con una por gilda sobra.'],
-  boq: ['Pone el fresco', 'Es el mismo pez que la anchoa, en vinagre. Sécalo bien antes de pinchar.'],
-  guin: ['Pone el ácido', 'Hechas en el País Vasco. Escúrrelas y sécalas con papel.'],
-  acei: ['Pone la carne', 'Manzanilla sin hueso ni relleno: la que pide la clásica.'],
-  aove: ['Lo une todo', 'De arbequina, suave: no tapa la anchoa. Un hilo al servir.'],
-  cerv: ['Para beber', 'La verde de Granada. Dos botellas de 33 cl: unos seis zuritos.'],
-  pat: ['Para picar', 'En un bol aparte y en el último momento.'],
-  alm: ['Para picar', 'Y picadas, encima de la gilda de boquerón.'],
-  coca: ['Para picar', 'Y de base: con anchoa, boquerón y guindilla encima.'],
-};
 
 // Gildas de chef que no se pueden hacer en casa: solo para contarlas
 const CURIOSIDADES = [
@@ -353,14 +337,14 @@ const LLEVA = {
   guerrero: 'tost guin anch acei cerv', dejorge: 'acei guin anch aove pal', bocata: 'panc acei alca toma anch guin aove',
   danixxl: 'vent cebb guin acei anch laur aove pal', danilubina: 'lubi acei toms ajoe guin lima alba aove pal', gabriela: 'acei guin atun wasa aove pal',
   bastard: 'meji anch guin acei mayo pimd ajo aove pal', inma: 'pim acei anch aove pal', langostino: 'acei pim lang guin mozz aove pal',
-  almendra: 'acei boq guin alm aove pal', rollitocesta: 'acei boq guin aove pal', cocagilda: 'coca guin anch acei aove', cocamatri: 'coca boq anch guin aove',
+  almendra: 'acei boq guin alm aove pal', rollitoguin: 'acei boq guin aove pal', cocagilda: 'coca guin anch acei aove', cocamatri: 'coca boq anch guin aove',
 };
 
 // Dificultad. 1: escurrir y pinchar. 2: hay que cortar, enrollar o hacer una salsa. 3: cocinar, varias elaboraciones o pescado crudo
 const NIVEL = ['', 'Muy sencilla', 'Nivel medio', 'Compleja'];
 const DIFICULTAD = {
   clasica: 1, boqueron: 1, matrimonio: 1, mojama: 1, vegetal: 1, pimiento: 1, cebolleta: 1, pan: 1, trucha: 1, dejorge: 1, inma: 1, almendra: 1, cocagilda: 1, cocamatri: 1,
-  bonito: 2, indurain: 2, queso: 2, pepinillo: 2, rollito: 2, cenador: 2, sinpalillo: 2, atrio: 2, subijana: 2, bocata: 2, bastard: 2, langostino: 2, rollitocesta: 2,
+  bonito: 2, indurain: 2, queso: 2, pepinillo: 2, rollito: 2, cenador: 2, sinpalillo: 2, atrio: 2, subijana: 2, bocata: 2, bastard: 2, langostino: 2, rollitoguin: 2,
   berasategui: 3, potxolo: 3, mygilda: 3, guerrero: 3, danixxl: 3, danilubina: 3, gabriela: 3,
 };
 // Letra del dibujo → ingrediente (para las gildas inventadas)
@@ -369,13 +353,13 @@ const PIEZA_ING = { o: 'acei', r: 'rell', O: 'negr', k: 'alcn', p: 'guin', c: 'c
   D: 'gord', E: 'espv', 1: 'agua', N: 'cebr', K: 'raba', H: 'remo', F: 'coli', Z: 'sard', Q: 'baca', W: 'chor', v: 'berb', Y: 'azul', X: 'cham', I: 'espb', 2: 'mang', 3: 'melo', 4: 'dati', 5: 'nuez' };
 
 // Ingredientes. g = Gourmet, m = Mercadona. Dentro: m marca, p precio aproximado, img foto, alt consejo.
-//   regalo: 1 → viene en la cesta.  duda: 1 → puede que no esté.  no: 1 → Mercadona no lo tiene.
+//   duda: 1 → puede que no esté.  no: 1 → Mercadona no lo tiene.
 //   k = letra del dibujo (sin k, el dibujo se llama igual que el ingrediente).  otro = dónde comprarlo si no está.  f: 0 → no sale en el buscador
 const ING = {
-  acei: { n: 'Aceituna manzanilla sin relleno', b: 'Aceituna', k: 'o', g: { m: 'Manzanilla de Valencia · tarro, 400 g escurrido', p: 5, img: 'g_aceitunas', regalo: 1, alt: 'Sin relleno y sin hueso.' }, m: { m: 'Aceitunas sin hueso Hacendado · 3 bolsas', p: 1.85, alt: 'También hay tarro grande (2,20 €).' } },
-  guin: { n: 'Guindillas (piparras)', b: 'Guindilla', k: 'p', g: { m: 'Bastarri · piparras ácidas extra', p: 8, img: 'g_guindilla', regalo: 1, alt: 'Hechas en el País Vasco.' }, m: { m: 'Piparra Hacendado · 130 g escurrido', p: 2.95, alt: 'Algo más firme y picante.' } },
-  anch: { n: 'Anchoas en aceite de oliva', b: 'Anchoa', k: 'a', g: { m: 'Ortiz · La Gran Anchoa a la Antigua', p: 11.5, img: 'g_anchoa', regalo: 1, alt: 'En aceite de oliva virgen extra. 55 g escurrido.' }, m: { m: 'Hacendado Gran Selección · 110 g escurrido', p: 6.75, alt: 'En aceite de oliva. Hay latas más pequeñas desde 1,30 €.' } },
-  boq: { n: 'Boquerones en vinagre', b: 'Boquerón', k: 'b', g: { m: 'Ortiz · bandeja, 80 g escurrido', p: 6, img: 'g_boquerones', regalo: 1, alt: 'Siempre en la nevera, entre 0 y 4 °C.' }, m: { m: 'Hacendado · bandeja 80 g', p: 1.6, alt: 'En la nevera.' } },
+  acei: { n: 'Aceituna manzanilla sin relleno', b: 'Aceituna', k: 'o', g: { m: 'Manzanilla de Valencia · tarro, 400 g escurrido', p: 5, img: 'g_aceitunas', alt: 'Sin relleno y sin hueso.' }, m: { m: 'Aceitunas sin hueso Hacendado · 3 bolsas', p: 1.85, alt: 'También hay tarro grande (2,20 €).' } },
+  guin: { n: 'Guindillas (piparras)', b: 'Guindilla', k: 'p', g: { m: 'Bastarri · piparras ácidas extra', p: 8, img: 'g_guindilla', alt: 'Hechas en el País Vasco.' }, m: { m: 'Piparra Hacendado · 130 g escurrido', p: 2.95, alt: 'Algo más firme y picante.' } },
+  anch: { n: 'Anchoas en aceite de oliva', b: 'Anchoa', k: 'a', g: { m: 'Ortiz · La Gran Anchoa a la Antigua', p: 11.5, img: 'g_anchoa', alt: 'En aceite de oliva virgen extra. 55 g escurrido.' }, m: { m: 'Hacendado Gran Selección · 110 g escurrido', p: 6.75, alt: 'En aceite de oliva. Hay latas más pequeñas desde 1,30 €.' } },
+  boq: { n: 'Boquerones en vinagre', b: 'Boquerón', k: 'b', g: { m: 'Ortiz · bandeja, 80 g escurrido', p: 6, img: 'g_boquerones', alt: 'Siempre en la nevera, entre 0 y 4 °C.' }, m: { m: 'Hacendado · bandeja 80 g', p: 1.6, alt: 'En la nevera.' } },
   bon: { n: 'Bonito del norte en aceite de oliva', b: 'Bonito', k: 't', g: { m: 'Yurrita · lata 120 g', p: 4.2, alt: 'Que sea bonito, no atún.' }, m: { m: 'Hacendado · 2 latas', p: 3.2, alt: 'En aceite de oliva.' } },
   rell: { n: 'Aceitunas rellenas de anchoa', b: 'Aceituna rellena', k: 'r', g: { m: 'La Española', p: 2.35, alt: '' }, m: { m: 'Hacendado · lata', p: 1.05, alt: '' } },
   relp: { n: 'Aceitunas rellenas de pimiento', b: 'Aceituna rellena', k: 'r', f: 0, g: { m: 'Cualquier marca', alt: 'Si no hay, las de anchoa.' }, m: { m: 'Hacendado · lata', p: 1, alt: 'Si no hay, las de anchoa.' } },
@@ -447,12 +431,12 @@ const ING = {
   ptn: { n: 'Pimentón picante', b: 'Pimentón', f: 0, g: { m: 'De la Vera, si lo hay', alt: '' }, m: { m: 'Picante Hacendado', p: 1.35, alt: '' } },
   verm: { n: 'Vermut rojo', b: 'Vermut', f: 0, g: { m: 'Para un chupito al lado', alt: '' }, m: { m: 'Martini o Maronti · botella', alt: 'Para un chupito al lado.' } },
   gine: { n: 'Ginebra (opcional)', b: 'Ginebra', f: 0, g: { m: 'Solo 25 ml', alt: 'Si no tienes en casa, sáltatela.' }, m: { m: 'Solo 25 ml', alt: 'Si no tienes en casa, sáltatela.' } },
-  cerv: { n: 'Cerveza Alhambra Reserva 1925', b: 'Cerveza', f: 0, g: { m: 'Alhambra Reserva 1925 · 2 botellas de 33 cl', p: 2.8, img: 'g_alhambra', regalo: 1, alt: 'Muy fría.' }, m: { m: 'Alhambra Reserva 1925 · 2 botellines', p: 2.98, img: 'g_alhambra', alt: 'Es la misma cerveza.' } },
-  aove: { n: 'Aceite de oliva virgen extra', b: 'Aceite', f: 0, g: { m: 'Lucas · arbequina', p: 5, img: 'g_aceite', regalo: 1, alt: 'Suave: no tapa la anchoa.' }, m: { m: 'Gran Selección Hacendado · 75 cl', p: 5.25, alt: '' } },
-  pal: { n: 'Palillos de bambú de 10-12 cm', b: 'Palillos', f: 0, otro: 'Bazar o Tiger.', g: { m: 'Bazar o tienda de menaje', p: 1.5, alt: 'Con nudo quedan más bonitos.' }, m: { m: 'Redondos Bosque Verde · 500', p: 1.25, alt: 'Son cortos. Los de 10-12 cm, en un bazar.' } },
-  pat: { n: 'Patatas fritas en aceite de oliva', b: 'Patatas', f: 0, g: { m: 'Bonilla a la Vista · bolsa 150 g', p: 3.5, img: 'g_bonilla', regalo: 1, alt: 'Solo patata, aceite de oliva y sal.' }, m: { m: 'En aceite de oliva virgen Hacendado · 150 g', p: 1.5, alt: 'No llevan sal: añade una pizca.' } },
-  alm: { n: 'Almendras fritas', b: 'Almendra', f: 0, g: { m: 'Hernández Selección · tarro 180 g', p: 5, img: 'g_almendras', regalo: 1, alt: '' }, m: { m: 'Marcona frita Hacendado · 125 g', p: 2.95, alt: '' } },
-  coca: { n: 'Coca de Aurora', b: 'Coca', f: 0, g: { m: 'Caja · 10 unidades', p: 4.25, img: 'g_aurora', regalo: 1, alt: 'Salada y crujiente, con aceite de oliva virgen extra.' }, m: { m: 'Regañá artesana Hacendado · 200 g', p: 1.5, alt: 'No tienen esta coca. La regañá es lo más parecido.' } },
+  cerv: { n: 'Cerveza Alhambra Reserva 1925', b: 'Cerveza', f: 0, g: { m: 'Alhambra Reserva 1925 · 2 botellas de 33 cl', p: 2.8, img: 'g_alhambra', alt: 'Muy fría.' }, m: { m: 'Alhambra Reserva 1925 · 2 botellines', p: 2.98, img: 'g_alhambra', alt: 'Es la misma cerveza.' } },
+  aove: { n: 'Aceite de oliva virgen extra', b: 'Aceite', f: 0, g: { m: 'Lucas · arbequina', p: 5, img: 'g_aceite', alt: 'Suave: no tapa la anchoa.' }, m: { m: 'Gran Selección Hacendado · 75 cl', p: 5.25, alt: '' } },
+  pal: { n: 'Palillos de bambú de 10-12 cm', b: 'Palillos', f: 0, otro: 'Bazar o Tiger.', g: { m: 'En bazares y tiendas de menaje', p: 1.5, alt: 'Con nudo quedan más bonitos.' }, m: { m: 'Redondos Bosque Verde · 500', p: 1.25, alt: 'Son cortos. Los de 10-12 cm, en un bazar.' } },
+  pat: { n: 'Patatas fritas en aceite de oliva', b: 'Patatas', f: 0, g: { m: 'Bonilla a la Vista · bolsa 150 g', p: 3.5, img: 'g_bonilla', alt: 'Solo patata, aceite de oliva y sal.' }, m: { m: 'En aceite de oliva virgen Hacendado · 150 g', p: 1.5, alt: 'No llevan sal: añade una pizca.' } },
+  alm: { n: 'Almendras fritas', b: 'Almendra', f: 0, g: { m: 'Hernández Selección · tarro 180 g', p: 5, img: 'g_almendras', alt: '' }, m: { m: 'Marcona frita Hacendado · 125 g', p: 2.95, alt: '' } },
+  coca: { n: 'Coca de Aurora', b: 'Coca', f: 0, g: { m: 'Caja · 10 unidades', p: 4.25, img: 'g_aurora', alt: 'Salada y crujiente, con aceite de oliva virgen extra.' }, m: { m: 'Regañá artesana Hacendado · 200 g', p: 1.5, alt: 'No tienen esta coca. La regañá es lo más parecido.' } },
 };
 // Fotos de cada producto: [foto, nombre, tienda, enlace]. g = Gourmet y otras tiendas, m = Mercadona. La primera es la principal
 const FOTOS = {
@@ -552,7 +536,7 @@ const TRUCOS = [
   { ok: 0, t: 'Sin cubiertos', s: 'La gilda se coge del palillo.', d: 'opapo', e: '🍴' },
   { ok: 1, t: 'De un solo bocado', s: 'Sal, ácido, aceite y aceituna a la vez.', im: 'u11b', e: '😋' },
   { ok: 0, t: 'Anchoa sin limón', s: 'La tapa. Mejor pepinillo o piña. Truco de Jesús Sánchez (★★★).', d: 'na', e: '🍋' },
-  { ok: 1, t: 'Que mande la anchoa', s: 'Es lo que más se nota. Por eso en tu cesta va una de las grandes.', im: 'g_anchoa', e: '⭐', c: 1 },
+  { ok: 1, t: 'Que mande la anchoa', s: 'Es lo que más se nota. Mejor una buena que dos flojas.', im: 'g_anchoa', e: '⭐', c: 1 },
   { ok: 1, t: 'Boquerones, los primeros', s: 'Son lo que antes caduca. Siempre en la nevera.', im: 'g_boquerones', e: '📅', c: 1 },
   { ok: 0, t: 'No tires ese aceite', s: 'El de la lata de anchoas sabe a gloria. Moja la coca en él.', im: 'g_aurora', e: '🗑️', c: 1 },
 ];
@@ -564,4 +548,46 @@ const COMBINA = {
   acido: [['p', 'Guindilla'], ['c', 'Cebolleta'], ['g', 'Pepinillo'], ['z', 'Zanahoria encurtida'], ['J', 'Ajo encurtido'], ['N', 'Cebolla roja encurtida'], ['F', 'Coliflor encurtida'], ['K', 'Rabanito'], ['H', 'Remolacha'], ['n', 'Piña'], ['j', 'Manzana ácida']],
   salado: [['a', 'Anchoa'], ['b', 'Boquerón'], ['t', 'Bonito'], ['m', 'Mojama'], ['S', 'Salmón ahumado'], ['U', 'Trucha ahumada'], ['Z', 'Sardina ahumada'], ['Q', 'Bacalao ahumado'], ['f', 'Anguila ahumada'], ['i', 'Jamón ibérico'], ['W', 'Chorizo'], ['l', 'Pulpo'], ['G', 'Langostino'], ['M', 'Mejillón'], ['v', 'Berberecho']],
   extra: [['e', 'Pimiento asado'], ['s', 'Tomate seco'], ['y', 'Tomate cherry'], ['q', 'Queso'], ['Y', 'Queso azul'], ['w', 'Mozzarella'], ['h', 'Huevo de codorniz'], ['A', 'Alcachofa'], ['I', 'Espárrago blanco'], ['X', 'Champiñón'], ['u', 'Uva'], ['B', 'Membrillo'], ['2', 'Mango'], ['3', 'Melón'], ['4', 'Dátil'], ['5', 'Nuez']],
+};
+
+// Bares: [nombre, dirección, barrio, qué pedir, web, instagram]. Revisados el 24-12-2026. Sin web = no tiene o no es de fiar
+const BARES = {
+  donostia: { n: 'Donostia', im: 'concha', l: [
+    ["Casa Vallés", "Reyes Católicos 10", "Centro", "La original, desde 1942. Parada obligatoria.", "", "barvalles1942"],
+    ["Txepetxa", "Arrandegi 5", "Parte Vieja", "El templo de la anchoa.", "", "bartxepetxa"],
+    ["Bar Sport", "Fermín Calbetón 10", "Parte Vieja", "Gilda sobre pan.", "", "barsport_ss"],
+    ["La Cepa de Bernardo", "31 de Agosto 7", "Parte Vieja", "Guindillas y aceitunas generosas.", "https://barlacepa.com/", "lacepass"],
+    ["Bar Antonio", "Bergara 3", "Centro", "Anchoas de primera.", "https://antoniobar.com/", "antoniobarss"],
+    ["Bodega Donostiarra", "Peña y Goñi 13", "Gros", "La “Induráin”.", "https://www.bodegadonostiarra.com/", "bdonostiarra"],
+  ] },
+  madrid: { n: 'Madrid', im: 'madrono', l: [
+    ["La Gildería", "Calatrava 17", "La Latina", "Gildas de muchos sabores. También en Trafalgar 15.", "", "lagilderia_"],
+    ["Taberna Acuerdo", "San Bernardo 98", "Chamberí", "Ganó el Gilda Fest 2026 con “La Campeona”. La sirven en su otro local, Belvis 3.", "https://tabernasacuerdo.es/", "taberna_acuerdo_sanbernardo"],
+    ["La Consentida de Doré", "Pasaje Doré 3", "Antón Martín", "Gildas creativas y vermut, junto al mercado.", "https://laconsentidadedore.com/", "laconsentidadedore2.0"],
+    ["Hermanos Vinagre", "Gravina 17", "Chueca", "De mejillón, bacalao, boquerón, mixta… También en Narváez 58, Cardenal Cisneros 26 y Argumosa 12.", "https://hermanosvinagre.com/", "hermanosvinagre_"],
+    ["Bareto", "Alcalá 55", "Cibeles", "La clásica y la “gilda Bareto”, con pulpo.", "https://cerveceriabareto.com/", "bareto.madrid"],
+  ] },
+  valencia: { n: 'Valencia', im: 'colon', l: [
+    ["Gilda & Company", "Sant Calze 7", "Ciutat Vella", "Dedicado a la gilda: gildas, tapas de autor y vermut.", "https://gildandcompany.com/", "gildandco_"],
+    ["Central Bar", "Mercat Central, pl. Ciutat de Bruges", "Ciutat Vella", "La barra de Ricard Camarena, dentro del mercado.", "https://centralbar.es/", "centralbarvlc"],
+    ["Closca Bar", "Plaça de l'Espart 6", "El Carmen", "Gildas y ostras.", "", ""],
+    ["Mercado de Colón", "Jorge Juan 19", "Eixample", "Vermut con ensaladillas y gildas bajo el modernismo.", "https://mercadocolon.es/", "mercadocolonvlc"],
+    ["Bajoqueta Bar", "Corts Valencianes 15", "46015", "Gildas de anchoa del Cantábrico.", "https://bajoquetabar.com/", "bajoquetabar"],
+  ] },
+  barcelona: { n: 'Barcelona', im: 'quimet', l: [
+    ["Mercat de Sant Antoni", "Comte d'Urgell 1", "Sant Antoni", "Mucha variedad. Pide la de anchoa con tomate seco.", "https://mercatdesantantoni.com/", "mercatstantoni"],
+    ["Mercat de la Sagrada Família", "Padilla 255", "Eixample", "Gran variedad. Prueba la de queso.", "https://ajuntament.barcelona.cat/mercats/es/punts-alimentaris/mercat-de-la-sagrada-familia-92086009450", "mercatsagradafamilia"],
+    ["Conservas Latorre", "Calàbria 57", "Sant Antoni", "La tienda de Latorre Punset: anchoas del Cantábrico y vermut.", "https://conservaslatorre.com/", "latorrepunset"],
+    ["Bar But", "Bonavista 8", "Gràcia", "Para quien le gusta el picante.", "https://barbut.es/", "barbutbcn"],
+    ["Alevoso Bar", "Clot 64", "Clot", "Muchas gildas; la mejor, la de anchoa.", "https://alevosobar.com/", "alevoso.bar"],
+    ["Platillo Volador", "Clot 75", "Clot", "Gilda “matrimoni”, anchoa y boquerón.", "https://platillovolador.bar/", "platillovolador.bar"],
+    ["Vermuteria La Lola", "Consell de Cent 82", "Eixample", "Picante, con tomate seco.", "", "vermuterialalola"],
+    ["Bodega Fermín", "Sant Carles 18", "Barceloneta", "Con el picante justo.", "https://www.bodegafermin.com/", "bodegafermin"],
+    ["Quimet & Quimet", "Poeta Cabanyes 25", "Poble-sec", "Cerveza propia, vermut de grifo y grandes conservas.", "https://quimetiquimet.com/", "quimet.quimet"],
+    ["Bar Bodega Quimet", "Vic 23", "Gràcia", "Desde 1954. Vermut casero y conservas.", "https://www.bodegaquimet.com/", "bodegaquimet"],
+    ["La Bodegueta de Cal Pep", "Canalejas 12", "Sants", "Desde 1927. Vermut casero y tapas de pescado.", "https://www.labodeguetadecalpep.cat/", "labodeguetadecalpep"],
+    ["V de Vermut", "Manso 1", "Sant Antoni", "En un antiguo teatro. Vermut, olivas y gildas.", "https://vdevermut.es/", "vdevermut"],
+    ["El Xampanyet", "Montcada 22", "Born", "Cava de la casa y vasos de vermut.", "", "el_xampanyet"],
+    ["Bodega Marín", "Milà i Fontanals 72", "Gràcia", "Más de cien años. Vermut casero.", "https://bodegamarin.es/", "bodegamarin"],
+  ] },
 };

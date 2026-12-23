@@ -38,25 +38,21 @@ const LL = id => (LLEVA[id] || (mias().find(r => r.id === id) || { lleva: '' }).
 const corto = i => ING[i].b;
 const nivel = r => `<span class="dif d${dif(r)}"><i></i><i></i><i></i>${NIVEL[dif(r)]}</span>`;
 
-// Qué le falta a una gilda si solo tienes la cesta (los palillos no cuentan; la coca hace de pan)
-const falta = r => LL(r.id).filter(i => i && i !== 'pal' && !CESTA.includes(i) && !CAMBIO[i]);
-const conCesta = r => !falta(r).length;
-const sello = r => conCesta(r) ? '<span class="pill ces">🎁 Con tu cesta</span>' : '';
 const probadas = () => { const n = store.get('notas'); return todas().filter(r => n[r.id]).length; };
 const nota = r => store.get('notas')[r.id] || 0;
 const estrellas = r => `<div class="nota"><b>¿La has probado?</b><div>${[1, 2, 3, 4, 5].map(n => `<button data-nota="${r.id}" data-n="${n}" class="${n <= nota(r) ? 'on' : ''}" aria-label="${n} ${n === 1 ? 'estrella' : 'estrellas'}">★</button>`).join('')}</div></div>`;
 
 // Filtros. Recetas y Compra tienen cada una los suyos
-const FILTROS = { recetas: { al: [], dif: '', aut: '', ces: 0 }, compra: { al: [], dif: '', aut: '', ces: 0 } };
+const FILTROS = { recetas: { al: [], dif: '', aut: '' }, compra: { al: [], dif: '', aut: '' } };
 const F = () => FILTROS[location.hash.startsWith('#/compra') ? 'compra' : 'recetas'];
 const tiene = (r, b) => LL(r.id).some(x => corto(x) === b);
 const cumple = r => { const f = F();
-  return (!f.ces || conCesta(r)) && f.al.every(b => tiene(r, b)) && (!f.dif || dif(r) === +f.dif)
+  return f.al.every(b => tiene(r, b)) && (!f.dif || dif(r) === +f.dif)
     && (!f.aut || (f.aut === '-' ? !r.chef && !r.mia : f.aut === '+' ? !!r.chef : f.aut === 'yo' ? !!r.mia : r.chef === f.aut)); };
 const alimentos = () => { const rs = todas(), v = {};
   Object.keys(ING).filter(i => ING[i].f !== 0 && !v[corto(i)] && (v[corto(i)] = 1)).forEach(i => { v[corto(i)] = { i, b: corto(i), c: rs.filter(r => tiene(r, corto(i))).length }; });
   return Object.values(v).filter(x => x.c).sort((p, q) => q.c - p.c); };
-const GRUPOS = [['yo', 'Creadas por mí', r => r.mia], ['cesta', 'Pensadas para tu cesta', r => r.cesta], ['base', 'Clásica y variantes', r => !r.chef && !r.mia && !r.cesta], ['chef', 'De chefs y famosos', r => r.chef]];
+const GRUPOS = [['yo', 'Creadas por mí', r => r.mia], ['base', 'Clásica y variantes', r => !r.chef && !r.mia], ['chef', 'De chefs y famosos', r => r.chef]];
 
 function barra() {
   const f = F(), op = (v, t, s) => `<option value="${v}" ${s === v ? 'selected' : ''}>${t}</option>`;
@@ -65,7 +61,7 @@ function barra() {
       <button id="abre">Alimento</button>
       <select id="fdif" aria-label="Dificultad">${op('', 'Dificultad', f.dif)}${[1, 2, 3].map(n => op('' + n, NIVEL[n], f.dif)).join('')}</select>
       <select id="faut" aria-label="Autor">${op('', 'Autor', f.aut)}${op('-', 'Sin autor', f.aut)}${op('+', 'Con autor', f.aut)}${mias().length ? op('yo', 'Creadas por mí', f.aut) : ''}<optgroup label="Por nombre">${chefs.map(c => op(c, c, f.aut)).join('')}</optgroup></select>
-    </div><button id="fces" class="fces">🎁 Solo las que salen con mi cesta</button><p class="small" id="filinfo"></p></div>
+    </div><p class="small" id="filinfo"></p></div>
     <div class="panel" id="panel" hidden><div class="ptop"><b>Elige alimentos</b><button data-cierra aria-label="Cerrar">✕</button></div>
       <div class="palim">${alimentos().map(x => `<button data-f="${x.b}"><i>${icono(x.i)}</i><span>${x.b}</span></button>`).join('')}</div>
       <div class="pbot"><button class="btn light" id="fal">Quitar</button><button class="btn" data-cierra id="pver"></button></div></div>`;
@@ -74,7 +70,7 @@ function barra() {
 let pide = 0;
 function pideFotos() {
   if (window.FOTO || pide) return;
-  pide = 1; const e = document.createElement('script'); e.src = 'fotos.js?v=10';
+  pide = 1; const e = document.createElement('script'); e.src = 'fotos.js?v=12';
   e.onload = () => document.querySelectorAll('img[data-foto]').forEach(x => { x.src = window.FOTO[x.dataset.foto]; });
   e.onerror = () => { pide = 0; }; document.head.appendChild(e);
 }
@@ -103,7 +99,7 @@ function pasos(r) {
 
 // De qué lista venía la receta, para volver al mismo sitio
 let origen = '#/recetas';
-const MESA = ['boqueron', 'matrimonio', 'clasica', 'dejorge', 'almendra', 'rollitocesta'];
+const MESA = ['boqueron', 'matrimonio', 'clasica', 'dejorge', 'almendra', 'rollitoguin'];
 const V = {
   home() {
     return `
@@ -111,13 +107,14 @@ const V = {
     <div class="wrap">
       <div class="tiles">
         <a class="tile big" href="#/receta/clasica"><div class="draw">${draw('opapo')}</div><div><b>Haz una gilda</b><br><span>La clásica, paso a paso</span></div></a>
-        <a class="tile cesta" href="#/cesta"><div><b>🎁 Tu cesta</b><br><span>${todas().filter(r => !r.mia && conCesta(r)).length} gildas sin comprar nada más</span></div><div class="fila">${['g_anchoa', 'g_boquerones', 'g_guindilla', 'g_aceitunas', 'g_alhambra', 'g_aurora'].map(k => `<img src="${img(k)}" alt="">`).join('')}</div></a>
+        <a class="tile insta" href="#/tabla"><div class="ic">🧮</div><div><b>Prepara la tabla</b><br><span>Cuántas gildas y qué necesitas</span></div></a>
         <a class="tile" href="#/recetas"><div class="ic">📖</div><div><b>Recetas</b><br><span>${probadas() ? `Has probado ${probadas()} de ${todas().length}` : `${todas().length} gildas, ${RECETAS.filter(r => r.chef).length} de chefs y famosos`}</span></div></a>
         <a class="tile" href="#/inventa"><div class="ic">✨</div><div><b>Inventa la tuya</b><br><span>Gilda IBS</span></div></a>
         <a class="tile" href="#/trucos"><div class="ic">✅</div><div><b>Trucos</b><br><span>Y errores típicos</span></div></a>
         <a class="tile" href="#/acompana"><div class="ic">🍺</div><div><b>Para beber y picar</b><br><span>Cerveza, patatas, coca</span></div></a>
         <a class="tile" href="#/librito"><div class="ic">📕</div><div><b>El librito</b><br><span>Léelo en el móvil</span></div></a>
-        <a class="tile" href="#/compra"><div class="ic">🛒</div><div><b>Lista de compra</b><br><span>Para cuando se acabe</span></div></a>
+        <a class="tile" href="#/compra"><div class="ic">🛒</div><div><b>Lista de compra</b><br><span>Qué comprar y dónde</span></div></a>
+        <a class="tile insta" href="#/bares"><div class="ic">📍</div><div><b>Bares de gildas</b><br><span>Donostia, Madrid, Valencia y Barcelona</span></div></a>
         ${instalada() ? '' : `<a class="tile insta" href="#/instalar"><div class="ic">📲</div><div><b>Ponla en tu iPhone</b><br><span>Con su icono, como una app</span></div></a>`}
       </div>
     </div>`;
@@ -129,7 +126,7 @@ const V = {
         ${r.foto ? `<img src="${img(r.foto)}" alt="" loading="lazy">` : `<div class="ph" style="padding:4px;">${dib(r)}</div>`}
         <div><div><span class="num">${r.n}</span><b>${r.nombre}</b></div>
         ${r.chef ? `<div class="small">${r.chef}</div>` : ''}
-        ${nivel(r)} ${sello(r) || `<span class="pill">${r.tag}</span>`}${nota(r) ? ` <span class="ste">${'★'.repeat(nota(r))}</span>` : ''}<div class="draw">${dib(r)}</div></div>
+        ${nivel(r)} <span class="pill">${r.tag}</span>${nota(r) ? ` <span class="ste">${'★'.repeat(nota(r))}</span>` : ''}<div class="draw">${dib(r)}</div></div>
       </a>`;
     return top('Recetas') + barra() + `
     <div class="wrap" style="padding-top:10px;">
@@ -142,16 +139,16 @@ const V = {
   receta(id) {
     const r = todas().find(x => x.id === id); if (!r) return V.home();
     const ch = CHEF[id] || {};
-    const back = origen, fa = falta(r).map(i => ING[i].n.toLowerCase());
+    const back = origen;
     return top(r.nombre, back) + `<div class="wrap">
       ${r.foto ? `<img class="photo" src="${img(r.foto)}" alt="">` : ''}
       <div class="bigdraw" style="margin-top:12px;">${dib(r)}</div>
       <div class="seq">${nombres(r).map(n => `<i>${n}</i>`).join('')}</div>
       ${r.chef ? `<div class="chef">${ch.foto ? `<img src="${ch.foto}" alt="${r.chef}">` : '<span>🧑‍🍳</span>'}<div><b>${r.chef}</b><br><span class="pill">${r.tag}</span></div>
         ${ch.ig ? `<a href="https://www.instagram.com/${ch.ig}/" target="_blank" rel="noopener">Instagram${ch.de ? `<br><small>${ch.de}</small>` : ''}</a>` : ''}</div>` : ''}
-      <p>${nivel(r)} ${sello(r)}</p>
+      <p>${nivel(r)}</p>
       <p>${r.desc}</p>
-      <div class="card"><h3>Necesitas (para ${r.para || 1})</h3><ul class="ing">${r.ing.map(i => `<li>${i}</li>`).join('')}</ul>${fa.length ? `<p class="small falta">Tu cesta no trae: ${fa.join(', ')}.</p>` : LL(r.id).some(i => CAMBIO[i]) ? '<p class="small falta">🎁 Con tu cesta: la coca de Aurora hace de pan.</p>' : ''}</div>
+      <div class="card"><h3>Necesitas (para ${r.para || 1})</h3><ul class="ing">${r.ing.map(i => `<li>${i}</li>`).join('')}</ul></div>
       ${ch.yt ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${ch.yt}" title="${ch.pie}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="small">${ch.pie} <a href="https://www.youtube.com/watch?v=${ch.yt}" target="_blank" rel="noopener" style="text-decoration:underline;">Abrir en YouTube</a></p>` : ''}
       ${ch.post ? `<div class="vid ig"><iframe src="https://www.instagram.com/${ch.post}/embed/" title="${ch.pie}" loading="lazy" allowfullscreen></iframe></div><p class="small">${ch.pie} <a href="https://www.instagram.com/${ch.post}/" target="_blank" rel="noopener" style="text-decoration:underline;">Abrir en Instagram</a></p>` : ''}
       ${ch.ver ? `<a class="btn light" style="margin-bottom:14px;" href="${ch.verUrl || r.url}" target="_blank" rel="noopener">${ch.verUrl ? '▶️' : '📷'} ${ch.ver}</a>` : ''}
@@ -178,7 +175,7 @@ const V = {
     </div>
     <div class="nav2">
       ${n > 0 ? `<a class="btn light" href="#/paso/${id}/${n - 1}">‹ Atrás</a>` : ''}
-      ${p.fin ? `<a class="btn" href="${origen === '#/' ? '#/cesta' : origen}">Otra gilda</a>` : `<a class="btn" href="#/paso/${id}/${n + 1}">Siguiente ›</a>`}
+      ${p.fin ? `<a class="btn" href="${origen === '#/' ? '#/recetas' : origen}">Otra gilda</a>` : `<a class="btn" href="#/paso/${id}/${n + 1}">Siguiente ›</a>`}
     </div>`;
   },
 
@@ -211,7 +208,7 @@ const V = {
         <div class="al">${t.alt || ''}</div>
         ${(t.no || t.duda) && x.otro ? `<div class="al"><b>${t.no ? 'Dónde' : 'Si no'}:</b> ${x.otro}</div>` : ''}
         ${ej ? `<div class="al">${fuera ? 'Dónde comprarlo' : 'Por ejemplo'}: <a href="${ej[3]}" target="_blank" rel="noopener">${ej[1]}${ej[1] === ej[2] ? '' : ' · ' + ej[2]}</a></div>` : ''}
-        ${t.p ? `<span class="pr">${t.regalo ? '<small>Si lo repites:</small> ' : ''}≈ ${eur(t.p)}</span>` : ''}
+        ${t.p ? `<span class="pr">≈ ${eur(t.p)}</span>` : ''}
         ${para ? `<div class="al">Para: ${para.length > 3 ? para.length + ' de tus gildas' : para.join(', ')}</div>` : ''}</div>
         ${tira.length ? `<div class="ops"><b>${fuera ? 'Dónde comprarlo' : 'Para elegir'}</b><div>${tira.map(f => `<a href="${f[3]}" target="_blank" rel="noopener">${foto(f[0])}<span>${f[1]}</span>${f[2] === 'Mercadona' && c === 'm' || f[1] === f[2] ? '' : `<small>${f[2]}</small>`}</a>`).join('')}</div></div>` : ''}
       </div>`;
@@ -224,7 +221,7 @@ const V = {
     return top('Lista de la compra', '#/compra') + `<div class="wrap">
       <div class="tabs"><a href="#/compra/gourmet" class="${c === 'g' ? 'on' : ''}">Gourmet</a><a href="#/compra/mercadona" class="${c === 'm' ? 'on' : ''}">Mercadona</a></div>
       <p class="small">Para ${eleg.length === 1 ? 'una gilda: ' + eleg[0].nombre : eleg.length + ' gildas'}. <a href="#/compra" style="text-decoration:underline;">Cambiar</a><br>Toca un producto para tacharlo. Los precios son aproximados (dic. 2026).</p>
-      ${c === 'g' ? caja('🎁 Ya viene en tu cesta', '', es(t => t.regalo)) + caja('Lo que falta', 'En tiendas gourmet, mercados o cualquier buen súper.', es(t => !t.regalo)) + total(es(t => !t.regalo))
+      ${c === 'g' ? caja('Gourmet', 'En tiendas gourmet, mercados o cualquier buen súper.', todos) + total(todos)
         : caja('En Mercadona', '', es(t => !t.no && !t.duda)) + caja('Puede que no lo tengan', 'Mira en la tienda.', es(t => t.duda)) + caja('Mercadona no lo tiene', '', es(t => t.no)) + total(es(t => !t.no))}
       <details class="card" style="margin-top:14px;"><summary><b>Para beber y picar</b></summary><div style="margin-top:10px;">${extra.map(row).join('')}</div></details>
       <button class="btn light" id="reset">Desmarcar todo</button>
@@ -235,7 +232,7 @@ const V = {
     const st = store.get('inventa'), g = st.g == null ? 'opapo' : st.g, ks = g.split(''), sel = ks[st.sel] ? st.sel : -1, lleno = ks.length >= MAX_PIEZAS;
     const tiene = l => ks.some(k => COMBINA[l].some(c => c[0] === k.replace('P', 'p')));
     const regla = [['salado', 'Salado'], ['acido', 'Ácido'], ['verde', 'Verde']].map(([k, t]) => `<i class="${tiene(k) ? 'on' : ''}">${tiene(k) ? '✓ ' : ''}${t}</i>`).join('');
-    const grupo = (k, t) => `<h3>${t}</h3><div class="piezas">${COMBINA[k].map(([c, n]) => `<button data-mete="${c}" class="${CESTA.includes(PIEZA_ING[c]) ? 'ces' : ''}" ${lleno ? 'disabled' : ''}><i>${window.piezaSVG(c)}</i><span>${n}</span></button>`).join('')}</div>`;
+    const grupo = (k, t) => `<h3>${t}</h3><div class="piezas">${COMBINA[k].map(([c, n]) => `<button data-mete="${c}" ${lleno ? 'disabled' : ''}><i>${window.piezaSVG(c)}</i><span>${n}</span></button>`).join('')}</div>`;
     return top('Inventa la tuya') + `<div class="mesa">
         <div class="bigdraw">${g ? draw(g) : '<p class="small">Toca un ingrediente para empezar.</p>'}</div>
         <div class="orden">${ks.map((k, i) => `<button data-sel="${i}" class="${i === sel ? 'on' : ''}" aria-label="${PIEZAS[k][0]}">${window.piezaSVG(k)}</button>`).join('')}${'<b></b>'.repeat(MAX_PIEZAS - ks.length)}</div>
@@ -244,7 +241,7 @@ const V = {
       </div>
       <div class="wrap">
       <div class="seq regla">${regla}</div>
-      <p class="small" style="margin-top:0;">Una buena gilda lleva algo salado, algo ácido y algo verde. Lo demás, a tu gusto. <b class="lces">Lo del borde verde lo tienes en tu cesta.</b> <a id="vacia" style="text-decoration:underline;font-weight:600;cursor:pointer;">Empezar de cero</a></p>
+      <p class="small" style="margin-top:0;">Una buena gilda lleva algo salado, algo ácido y algo verde. Lo demás, a tu gusto. <a id="vacia" style="text-decoration:underline;font-weight:600;cursor:pointer;">Empezar de cero</a></p>
       ${grupo('verde', 'Algo verde')}${grupo('acido', 'Algo ácido')}${grupo('salado', 'Algo salado')}${grupo('extra', 'Un extra')}
       <h3 style="margin-top:22px;">Ponle nombre</h3>
       <input id="nommia" maxlength="28" placeholder="Mi gilda" value="${esc(st.nombre || '')}" aria-label="Nombre de tu gilda">
@@ -254,28 +251,17 @@ const V = {
     <div class="nav2"><button class="btn ${g ? '' : 'off'}" id="guarda" data-g="${g}">＋ Guardar mi gilda</button></div>`;
   },
 
-  cesta() {
-    const ya = todas().filter(r => !r.mia && conCesta(r)), pocas = {};
-    RECETAS.forEach(r => { const f = falta(r); if (f.length === 1) (pocas[f[0]] = pocas[f[0]] || []).push(r); });
+  tabla() {
     const m = store.get('mesa'), tab = MESA.map(id => RECETAS.find(r => r.id === id)), c = id => m[id] == null ? (MESA.indexOf(id) < 4 ? 2 : 0) : m[id];
     const cu = { o: 0, p: 0, a: 0, b: 0 }; let n = 0;
     tab.forEach(r => { n += c(r.id); r.g.split('').forEach(k => { (k === '6' ? ['o', 'b'] : [k.toLowerCase()]).forEach(x => { cu[x] += c(r.id); }); }); });
-    return top('Tu cesta') + `<div class="wrap">
-      <p>Con lo que hay en la cesta y unos palillos salen <b>${ya.length} gildas</b>. No hace falta comprar nada más.</p>
-      <div class="tip">📅 <b>Al llegar a casa:</b> anchoas, boquerones y cerveza, a la nevera. Empieza por los boquerones: gástalos antes del 3 de febrero de 2027.</div>
-      <h2 style="margin-top:22px;">Las que ya puedes hacer</h2>
-      <div class="picks">${ya.map(r => `<a class="pick" href="#/receta/${r.id}"><div>${dib(r)}</div><b>${r.nombre}</b>${r.chef ? `<small>${r.chef}</small>` : ''}${nota(r) ? `<small class="ste">${'★'.repeat(nota(r))}</small>` : nivel(r)}</a>`).join('')}</div>
-      <h2 style="margin-top:26px;">Prepara la tabla</h2>
-      <p class="small">Di cuántas quieres de cada una y te digo qué sacar.</p>
+    return top('Prepara la tabla') + `<div class="wrap">
+      <p class="small">Di cuántas quieres de cada una y te digo qué necesitas.</p>
       <div class="card mesa2">${tab.map(r => `<div class="fm"><div class="draw">${draw(r.g)}</div><b>${r.nombre}</b><div class="mm"><button data-mesa="${r.id}" data-d="-1" ${c(r.id) ? '' : 'disabled'} aria-label="Quitar una ${r.nombre}">−</button><i>${c(r.id)}</i><button data-mesa="${r.id}" data-d="1" ${c(r.id) < 20 ? '' : 'disabled'} aria-label="Añadir una ${r.nombre}">+</button></div></div>`).join('')}</div>
       <div class="saca"><div><b>${n}</b> ${n === 1 ? 'gilda' : 'gildas'}${n > 1 ? `<small>Para ${Math.ceil(n / 3) === Math.floor(n / 2) ? Math.floor(n / 2) : Math.ceil(n / 3) + ' o ' + Math.floor(n / 2)} ${Math.floor(n / 2) === 1 ? 'persona' : 'personas'}, a dos o tres cada una</small>` : ''}</div>
         <ul>${[['o', 'aceituna', 'aceitunas'], ['p', 'guindilla', 'guindillas'], ['a', 'anchoa', 'anchoas'], ['b', 'boquerón', 'boquerones']].map(([k, s, p]) => `<li><i>${window.piezaSVG(k)}</i><b>${cu[k]}</b> ${cu[k] === 1 ? s : p}</li>`).join('')}</ul></div>
       <p class="small">Abre las latas y cuenta anchoas y boquerones antes de empezar. Si la guindilla es larga, media vale por una. Y si el palillo es corto, quita una guindilla.</p>
-      <h2 style="margin-top:26px;">Qué hace cada cosa</h2>
-      ${CESTA.map(i => `<div class="card rec prod"><div class="pimg"><img src="${img(ING[i].g.img)}" alt="" loading="lazy"></div><div><span class="pill">${PAPEL[i][0]}</span><br><b>${ING[i].n}</b><div class="mk">${ING[i].g.m}</div><div class="small">${PAPEL[i][1]}</div></div></div>`).join('')}
-      <h2 style="margin-top:26px;">Más adelante</h2>
-      <p class="small">Cuando quieras cambiar, con <b>una sola cosa más</b> salen estas:</p>
-      <div class="card">${Object.entries(pocas).map(([i, l]) => `<div class="mas"><i>${icono(i)}</i><div><b>${ING[i].n}</b><br>${l.map(r => `<a href="#/receta/${r.id}">${r.nombre}</a>`).join(' · ')}</div></div>`).join('')}</div>
+      <div class="tip">🧊 Anchoas, boquerones y cerveza, en la nevera. Saca las anchoas y los boquerones 15 minutos antes de montar.</div>
     </div>`;
   },
 
@@ -292,6 +278,17 @@ const V = {
       <input id="nommia" type="hidden" value="${esc(n)}"><div class="tip" id="guardada" hidden></div>
     </div>
     <div class="nav2"><button class="btn" id="guarda" data-g="${g}">＋ Guardar esta gilda</button></div>`;
+  },
+
+  bares(ci) {
+    const c = BARES[ci] ? ci : 'donostia', b = BARES[c], q = x => encodeURIComponent(`${x[0]}, ${x[1]}, ${b.n}`);
+    return top('Bares de gildas') + `<div class="wrap">
+      <div class="tabs ciu">${Object.keys(BARES).map(k => `<a href="#/bares/${k}" class="${k === c ? 'on' : ''}">${BARES[k].n}</a>`).join('')}</div>
+      <img class="photo bfoto" src="bar_${b.im}.webp" alt="">
+      <p class="small" style="margin:10px 0 12px;">${b.l.length} sitios. Mira el horario antes de ir.</p>
+      ${b.l.map(x => `<div class="card bar"><b>${esc(x[0])}</b><a class="dir" href="https://www.google.com/maps/search/?api=1&query=${q(x)}" target="_blank" rel="noopener">📍 <u>${esc(x[1])}</u> · ${x[2]}</a><p>${x[3]}</p>
+        <div class="bl"><a href="https://www.google.com/maps/search/?api=1&query=${q(x)}" target="_blank" rel="noopener">Mapa</a>${x[5] ? `<a class="ig" href="https://www.instagram.com/${x[5]}/" target="_blank" rel="noopener">Instagram</a>` : ''}${x[4] ? `<a href="${x[4]}" target="_blank" rel="noopener">Web</a>` : ''}</div></div>`).join('')}
+    </div>`;
   },
 
   instalar() {
@@ -365,7 +362,7 @@ function route() {
 // Enseña solo las gildas que cumplen los filtros, sin repintar la página
 function filtra() {
   const f = F(), rs = todas(), ok = rs.filter(cumple), ids = ok.map(r => r.id), $ = i => document.getElementById(i);
-  const activo = f.al.length || f.dif || f.aut || f.ces, num = `${ok.length} ${ok.length === 1 ? 'gilda' : 'gildas'}`;
+  const activo = f.al.length || f.dif || f.aut, num = `${ok.length} ${ok.length === 1 ? 'gilda' : 'gildas'}`;
   document.querySelectorAll('[data-r]').forEach(el => { el.hidden = !ids.includes(el.dataset.r); });
   document.querySelectorAll('section[data-g]').forEach(s => { s.hidden = !s.querySelector('[data-r]:not([hidden])'); });
   document.querySelectorAll('[data-f]').forEach(el => {
@@ -374,7 +371,6 @@ function filtra() {
   });
   $('abre').textContent = f.al.length ? (f.al.length === 1 ? f.al[0] : f.al.length + ' alimentos') : 'Alimento';
   $('abre').className = f.al.length ? 'on' : ''; $('fdif').className = f.dif ? 'on' : ''; $('faut').className = f.aut ? 'on' : '';
-  $('fces').classList.toggle('on', !!f.ces);
   $('fdif').value = f.dif; $('faut').value = f.aut;
   $('filinfo').innerHTML = activo ? `<b>${num}</b>${f.al.length ? ' con ' + f.al.join(' + ').toLowerCase() : ''} · <a id="filx">Quitar filtros</a>` : num;
   $('pver').textContent = 'Ver ' + num; $('nada').hidden = !!ok.length;
@@ -399,8 +395,7 @@ $app.addEventListener('click', e => {
   if (e.target.id === 'abre') { panel(true); return; }
   if (e.target.closest('[data-cierra]')) { panel(false); scrollTo(0, 0); return; }
   if (e.target.id === 'fal') { f.al = []; filtra(); return; }
-  if (e.target.id === 'filx') { f.al = []; f.dif = f.aut = ''; f.ces = 0; filtra(); return; }
-  if (e.target.id === 'fces') { f.ces = f.ces ? 0 : 1; filtra(); return; }
+  if (e.target.id === 'filx') { f.al = []; f.dif = f.aut = ''; filtra(); return; }
   if (e.target.id === 'guarda') {
     // Una misma combinación no se guarda dos veces: solo cambia el nombre
     const g = e.target.dataset.g, m = store.get('mias'), s = store.get('gildas_sel'), ya = Object.keys(m).find(k => m[k].g === g);
@@ -486,7 +481,7 @@ $app.addEventListener('touchend', e => {
 });
 
 // Al volver de una receta, la lista sigue por donde estaba
-const LISTAS = ['#/recetas', '#/cesta', '#/acompana', '#/compra'], alto = {}; let antes = location.hash || '#/';
+const LISTAS = ['#/recetas', '#/tabla', '#/acompana', '#/compra'], alto = {}; let antes = location.hash || '#/';
 window.addEventListener('hashchange', () => {
   const h = location.hash || '#/', dentro = x => x.startsWith('#/receta/') || x.startsWith('#/paso/');
   if (!dentro(antes)) { alto[antes] = scrollY; if (h.startsWith('#/receta/')) origen = LISTAS.includes(antes) ? antes : antes === '#/' ? '#/' : '#/recetas'; }
