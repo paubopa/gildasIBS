@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="es">
-<!-- Autores y licencias de las fotos: creditos.txt -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -69,6 +68,11 @@ ul.ing { padding-left:20px; margin:.3em 0; } ul.ing li { margin:.25em 0; }
 .sec { font-family:Fraunces, serif; color:var(--verde); font-size:1.15rem; margin:18px 0 8px; }
 .total { display:flex; justify-content:space-between; font-weight:700; font-size:1.1rem; padding:14px; background:var(--verde); color:#fff; border-radius:16px; margin-top:10px; }
 .rec.prod { grid-template-columns:96px 1fr; } .rec.prod .pimg { width:96px; height:110px; } .rec.prod img { width:auto; height:auto; max-width:96px; max-height:110px; object-fit:contain; background:none; border-radius:0; }
+.pimg img[data-foto] { filter:none; border-radius:10px; }
+.item .al a { text-decoration:underline; font-weight:600; }
+.ops { grid-column:1 / -1; border-top:1px solid var(--linea); padding-top:8px; min-width:0; } .ops > b { font-size:.8rem; color:var(--verde); }
+.ops > div { display:flex; gap:10px; overflow-x:auto; padding:6px 0 4px; } .ops a { flex:0 0 96px; text-align:center; font-size:.76rem; line-height:1.2; }
+.ops img { width:96px; height:88px; object-fit:contain; display:block; margin-bottom:4px; border-radius:10px; } .ops span { font-weight:600; display:block; } .ops small { color:var(--gris); display:block; }
 /* trucos en diapositivas */
 .slide { display:flex; flex-direction:column; margin:14px 18px; border-radius:24px; overflow:hidden; background:#fff; border:1px solid var(--linea); box-shadow:0 6px 18px rgba(0,0,0,.07); }
 .simg { position:relative; height:min(46vh, 380px); background:#f1efe6; } .simg > img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -123,8 +127,8 @@ summary { cursor:pointer; }
 </head>
 <body>
 <div id="app"></div>
-<script src="gilda_draw.js?v=7"></script>
-<script src="data.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="gilda_draw.js?v=8"></script>
+<script src="data.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

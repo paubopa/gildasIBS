@@ -57,6 +57,16 @@ function barra() {
       <div class="palim">${alimentos().map(x => `<button data-f="${x.b}"><i>${icono(x.i)}</i><span>${x.b}</span></button>`).join('')}</div>
       <div class="pbot"><button class="btn light" id="fal">Quitar</button><button class="btn" data-cierra id="pver"></button></div></div>`;
 }
+// Las fotos de la compra pesan: se cargan solo al abrir la lista
+let pide = 0;
+function pideFotos() {
+  if (window.FOTO || pide) return;
+  pide = 1; const e = document.createElement('script'); e.src = 'fotos.js?v=8';
+  e.onload = () => document.querySelectorAll('img[data-foto]').forEach(x => { x.src = window.FOTO[x.dataset.foto]; });
+  e.onerror = () => { pide = 0; }; document.head.appendChild(e);
+}
+const NADA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const foto = k => `<img data-foto="${k}" src="${window.FOTO ? window.FOTO[k] : NADA}" alt="">`;
 const icono = i => ING[i].k ? window.piezaSVG(ING[i].k) : `<span>${ING[i].e}</span>`;
 const top = (t, back = '#/') => `<div class="top"><a class="back" href="${back}" aria-label="Volver">‹</a><b>${t}</b></div>`;
 
@@ -127,7 +137,7 @@ const V = {
       ${ch.ver ? `<a class="btn light" style="margin-bottom:14px;" href="${ch.verUrl || r.url}" target="_blank" rel="noopener">${ch.verUrl ? '▶️' : '📷'} ${ch.ver}</a>` : ''}
       <div class="tip">💡 ${r.truco}</div>
       ${r.mia ? `<button class="btn light" style="margin-top:14px;" data-borra="${r.id}">Borrar esta gilda</button>` : ''}
-      ${r.origen ? `<p class="small">${r.origen} <a href="${r.url}" target="_blank" rel="noopener" style="text-decoration:underline;">Ver fuente</a></p>` : ''}
+      ${r.casera ? `<p class="small">Versión adaptada para hacer en casa.</p>` : ''}
     </div>
     <div class="nav2"><a class="btn" href="#/paso/${r.id}/0">Empezar paso a paso ›</a></div>`;
   },
@@ -169,20 +179,26 @@ const V = {
     eleg.forEach(r => LL(r.id).forEach(i => (mapa[i] = mapa[i] || []).push(r.nombre)));
     const todos = Object.keys(ING).filter(i => mapa[i]);
     const row = i => {
-      const x = ING[i], t = x[c], para = mapa[i];
+      const x = ING[i], t = x[c], para = mapa[i], fo = FOTOS[i] || {};
+      // Si esa lista no tiene fotos propias, se usan las de la otra. "fuera" = Mercadona no lo tiene seguro y se enseña dónde comprarlo
+      const fuera = c === 'm' && !fo.m, fs = t.img ? [] : fo[c] || fo[c === 'm' ? 'g' : 'm'] || [], tira = fuera ? (fs.length > 1 ? fs : []) : t.img ? (c === 'm' ? (fo.m || []) : []) : fs.length > 1 ? fs : [];
+      const ej = fs.length === 1 && (fuera || c === 'g' && fo.g) ? fs[0] : 0;
       return `<div class="item ${done[i] ? 'done' : ''}" data-id="${i}">
         <div class="chk">✓</div>
-        <div class="pimg">${t.img ? `<img src="${img(t.img)}" alt="" loading="lazy">` : `<div class="ico">${icono(i)}</div>`}</div>
+        <div class="pimg">${t.img ? `<img src="${img(t.img)}" alt="" loading="lazy">` : fs.length ? foto(fs[0][0]) : `<div class="ico">${icono(i)}</div>`}</div>
         <div><div class="nm">${x.n}</div>${t.no ? '' : `<div class="mk">${t.m}</div>`}
         <div class="al">${t.alt || ''}</div>
         ${(t.no || t.duda) && x.otro ? `<div class="al"><b>${t.no ? 'Dónde' : 'Si no'}:</b> ${x.otro}</div>` : ''}
+        ${ej ? `<div class="al">${fuera ? 'Dónde comprarlo' : 'Por ejemplo'}: <a href="${ej[3]}" target="_blank" rel="noopener">${ej[1]}${ej[1] === ej[2] ? '' : ' · ' + ej[2]}</a></div>` : ''}
         ${t.p ? `<span class="pr">≈ ${eur(t.p)}</span>` : ''}
         ${para ? `<div class="al">Para: ${para.length > 3 ? para.length + ' de tus gildas' : para.join(', ')}</div>` : ''}</div>
+        ${tira.length ? `<div class="ops"><b>${fuera ? 'Dónde comprarlo' : 'Para elegir'}</b><div>${tira.map(f => `<a href="${f[3]}" target="_blank" rel="noopener">${foto(f[0])}<span>${f[1]}</span>${f[2] === 'Mercadona' && c === 'm' || f[1] === f[2] ? '' : `<small>${f[2]}</small>`}</a>`).join('')}</div></div>` : ''}
       </div>`;
     };
     const caja = (t, s, l) => l.length ? `<div class="sec">${t}</div>${s ? `<p class="small" style="margin-top:0;">${s}</p>` : ''}${l.map(row).join('')}` : '';
     const total = l => { const con = l.filter(i => ING[i][c].p), sin = l.length - con.length;
       return con.length ? `<div class="total"><span>Total aproximado</span><span>≈ ${eur(con.reduce((s, i) => s + ING[i][c].p, 0))}</span></div>${sin ? `<p class="small" style="text-align:right;">Sin contar ${sin} ${sin === 1 ? 'producto' : 'productos'} sin precio</p>` : ''}` : ''; };
+    pideFotos();
     const extra = PICAR.split(' ').filter(i => !mapa[i]), es = q => todos.filter(i => q(ING[i][c]));
     return top('Lista de la compra', '#/compra') + `<div class="wrap">
       <div class="tabs"><a href="#/compra/gourmet" class="${c === 'g' ? 'on' : ''}">Gourmet</a><a href="#/compra/mercadona" class="${c === 'm' ? 'on' : ''}">Mercadona</a></div>
@@ -329,7 +345,7 @@ $app.addEventListener('click', e => {
     b.textContent = `Ver mi lista (${n}) ›`; b.classList.toggle('off', !n); return;
   }
   const it = e.target.closest('.item');
-  if (it) {
+  if (it && !e.target.closest('a')) {
     const t = location.hash.split('/')[2] === 'mercadona' ? 'mercadona' : 'gourmet', k = 'compra_' + t, d = store.get(k);
     d[it.dataset.id] = !d[it.dataset.id]; store.set(k, d);
     it.classList.toggle('done', d[it.dataset.id]); return;
