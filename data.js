@@ -17,6 +17,7 @@ const PIEZAS = {
   q: ['Taco de queso', 'Dado de 2 cm. Pínchalo con cuidado.'],
   g: ['Pepinillo en espiral', 'Cinta enrollada sobre sí misma.'],
   R: ['Rollito de boquerón', 'Boquerón enrollado en una aceituna.'],
+  6: ['Rollito de boquerón', 'Boquerón enrollado en una aceituna sin relleno.'],
   O: ['Aceituna negra', 'Sin hueso, por el agujero.'],
   d: ['Media aceituna rellena', 'Con el corte hacia el queso, apretando un poco.'],
   S: ['Salmón ahumado', 'Una loncha doblada en tres capas.'],
@@ -63,7 +64,7 @@ const PIEZAS = {
 const RECETAS = [
   { id: 'clasica', n: '★', nombre: 'Gilda clásica', tag: 'la original', g: 'opapo', foto: 'u12',
     desc: 'Aceituna, guindilla y anchoa. La de Donostia desde los años 40: salada, ácida y verde en un solo bocado.',
-    ing: ['2 aceitunas manzanilla sin relleno', '1 filete de anchoa del Cantábrico', '1-2 guindillas de Ibarra', 'Aceite de oliva virgen extra', '1 palillo de 10-12 cm'],
+    ing: ['2 aceitunas manzanilla sin relleno', '1 filete de anchoa', '1-2 guindillas', 'Aceite de oliva virgen extra', '1 palillo de 10-12 cm'],
     prep: ['Escurre las guindillas y sécalas con papel. Si son muy largas, córtalas por la mitad.', 'Saca las anchoas con un tenedor para que no se rompan y déjalas un minuto sobre papel.'],
     truco: 'Sácalo todo de la nevera 15 minutos antes.' },
   { id: 'boqueron', n: 1, nombre: 'Gilda de boquerón', tag: 'fresca', g: 'opbPo', foto: 'u10',
@@ -125,7 +126,7 @@ const RECETAS = [
     desc: 'La clásica apoyada sobre una rebanada fina de pan que recoge el aceite y el jugo.',
     ing: ['Lo de la clásica', '1 rebanada fina de pan de barra del día'],
     prep: ['Corta el pan en rebanadas finas.'],
-    truco: 'Pon la gilda sobre el pan justo al servir, para que no se empape.', extraFin: 'Apóyala sobre la rebanada de pan y sirve.' },
+    truco: 'Sin pan a mano, ponla sobre un trozo de coca de Aurora. Siempre justo al servir, para que no se empape.', extraFin: 'Apóyala sobre la rebanada de pan y sirve.' },
 
   // ---- De grandes chefs. casera: 1 → versión nuestra para hacer en casa
   { id: 'cenador', n: 13, chef: 'Jesús Sánchez', nombre: 'Piña, anchoa y queso', tag: '★★★ Cenador de Amós', g: 'naqd',
@@ -197,7 +198,7 @@ const RECETAS = [
     casera: 1 },
   { id: 'guerrero', n: 21, chef: 'Diego Guerrero', nombre: 'Gilda crujiente', tag: '★★ DSTAgE, Madrid', barca: 'tosta',
     desc: 'Él la monta sobre una espuma helada de levadura de cerveza. En casa, sobre una tosta fina y con la cerveza en el vaso.',
-    ing: ['1 tosta fina o pan crujiente (4 × 2 cm)', '1 guindilla', '½ anchoa del Cantábrico', '2-3 aceitunas manzanilla sin hueso', '1 cerveza muy fría'],
+    ing: ['1 tosta fina o un trozo de coca de Aurora (4 × 2 cm)', '1 guindilla', '½ anchoa', '2-3 aceitunas manzanilla sin hueso', '1 cerveza muy fría'],
     prep: ['Corta las aceitunas en discos y hornéalas 4 horas a 75 °C sobre papel de horno, hasta que estén secas.', 'Corta la anchoa por la mitad, a lo largo.'],
     pasos: [
       ['Tosta', 'Del tamaño de un bocado.'],
@@ -209,9 +210,9 @@ const RECETAS = [
     casera: 1, url: 'https://www.gastronomiaycia.com/2020/03/25/gilda-de-diego-guerrero-receta-creativa-inspirada-en-el-pincho-o-banderilla-mas-popular/' },
   { id: 'dejorge', n: 22, chef: 'David de Jorge', nombre: 'La de más guindilla', tag: 'Robin Food', g: 'opPapo',
     desc: 'La clásica con más guindilla: tres por palillo. Para quien la quiere verde y con chispa.',
-    ing: ['2 aceitunas manzanilla', '3 guindillas de Ibarra pequeñas', '1 anchoa'],
+    ing: ['2 aceitunas manzanilla', '3 guindillas pequeñas', '1 anchoa'],
     prep: ['Escurre y seca muy bien las guindillas. Si son largas, córtalas por la mitad.'],
-    truco: 'Usa guindillas de Ibarra, finas y suaves: con otras más fuertes, tres son demasiadas.',
+    truco: 'Usa piparras finas y suaves. Con guindillas que piquen, tres son demasiadas.',
     casera: 1 },
   { id: 'bocata', n: 23, chef: 'Pablo Albuerne', nombre: 'Bocata de gilda', tag: 'Gipsy Chef', barca: 'bocata',
     desc: 'La gilda en versión callejera, entre pan y pan.',
@@ -257,7 +258,57 @@ const RECETAS = [
     ing: ['1 langostino cocido y pelado', '1 guindilla larga', '1 pimiento del piquillo', '2 aceitunas sin hueso', '1 mini mozzarella', 'Aceite de oliva virgen extra', '1 palillo de 15 cm'],
     prep: ['Corta el pimiento en dos tiras y enróllalas.', 'Seca bien el langostino, el pimiento y la mozzarella.'],
     truco: 'La guindilla va rodeando el langostino por fuera: pínchala por las dos puntas.', fin: 'Un hilo de aceite de oliva. Es larga: cómela en dos bocados.' },
+
+  // ---- Solo con lo que viene en la cesta
+  { id: 'almendra', n: 30, cesta: 1, nombre: 'Boquerón y almendra', tag: 'crujiente', g: 'obpbo',
+    desc: 'Dos boquerones, una guindilla y almendra picada por encima. Fresca y crujiente a la vez.',
+    ing: ['2 aceitunas', '2 boquerones en vinagre', '1 guindilla', '2 almendras fritas', 'Aceite de oliva virgen extra'],
+    prep: ['Seca los boquerones y la guindilla con papel.', 'Pica las almendras con un cuchillo, en trocitos.'],
+    truco: 'La almendra, al final: si espera, se ablanda.', fin: 'Un hilo de aceite y la almendra picada por encima. De un solo bocado.' },
+  { id: 'rollitocesta', n: 31, cesta: 1, nombre: 'Rollito con guindilla', tag: 'en espiral', g: '6p6',
+    desc: 'Cada boquerón abraza una aceituna, con la guindilla en medio. La más bonita de la tabla.',
+    ing: ['2 aceitunas', '2 boquerones en vinagre', '1 guindilla', 'Aceite de oliva virgen extra'],
+    prep: ['Seca los boquerones con papel.', 'Enrolla cada boquerón alrededor de una aceituna, con la piel hacia fuera.'],
+    truco: 'Pincha por donde acaba el boquerón: así el rollito no se abre.' },
+  { id: 'cocagilda', n: 32, cesta: 1, nombre: 'Gilda sobre coca', tag: 'sin palillo', barca: 'tosta',
+    desc: 'Los tres ingredientes de la clásica sobre un trozo de coca de Aurora. Cruje y no hace falta palillo.',
+    ing: ['1 trozo de coca de Aurora', '1 guindilla', '1 anchoa', '2 aceitunas', 'Aceite de oliva virgen extra'],
+    prep: ['Seca la guindilla y quítale el rabito.', 'Corta las aceitunas en rodajas.'],
+    pasos: [
+      ['Coca', 'Un trozo de un bocado o dos, partido con las manos.'],
+      ['Guindilla', 'A lo largo.'],
+      ['Anchoa', 'Encima, estirada.'],
+      ['Aceituna', 'Unas rodajas por encima.'],
+    ],
+    truco: 'Usa el aceite de la propia lata de anchoas: tiene mucho sabor.', fin: 'Unas gotas de aceite y a la boca enseguida, que la coca se ablanda.' },
+  { id: 'cocamatri', n: 33, cesta: 1, nombre: 'Coca matrimonio', tag: 'sin palillo', barca: 'coca',
+    desc: 'Anchoa y boquerón juntos sobre coca de Aurora, con guindilla en rodajitas.',
+    ing: ['1 trozo de coca de Aurora', '1 boquerón en vinagre', '1 anchoa', '½ guindilla', 'Aceite de oliva virgen extra'],
+    prep: ['Seca muy bien el boquerón y la guindilla.', 'Corta la guindilla en rodajitas.'],
+    pasos: [
+      ['Coca', 'Un trozo de un bocado o dos.'],
+      ['Boquerón', 'A un lado, con la piel hacia arriba.'],
+      ['Anchoa', 'Al otro lado. Una salada y otro ácido.'],
+      ['Guindilla', 'Las rodajitas, repartidas por encima.'],
+    ],
+    truco: 'Seca el boquerón más que nunca: su vinagre ablanda la coca.', fin: 'Unas gotas de aceite y un trago de cerveza.' },
 ];
+
+// Lo que viene en la cesta, y lo que la coca de Aurora puede sustituir
+const CESTA = 'anch boq guin acei aove cerv pat alm coca'.split(' ');
+const CAMBIO = { pan: 'coca', tost: 'coca' };
+// Para qué sirve cada cosa de la cesta
+const PAPEL = {
+  anch: ['Pone la sal', 'Son grandes, de la pesca de primavera y fileteadas a mano. Con una por gilda sobra.'],
+  boq: ['Pone el fresco', 'Es el mismo pez que la anchoa, en vinagre. Sécalo bien antes de pinchar.'],
+  guin: ['Pone el ácido', 'Hechas en el País Vasco. Escúrrelas y sécalas con papel.'],
+  acei: ['Pone la carne', 'Manzanilla sin hueso ni relleno: la que pide la clásica.'],
+  aove: ['Lo une todo', 'De arbequina, suave: no tapa la anchoa. Un hilo al servir.'],
+  cerv: ['Para beber', 'La verde de Granada. Dos botellas de 33 cl: unos seis zuritos.'],
+  pat: ['Para picar', 'En un bol aparte y en el último momento.'],
+  alm: ['Para picar', 'Y picadas, encima de la gilda de boquerón.'],
+  coca: ['Para picar', 'Y de base: con anchoa, boquerón y guindilla encima.'],
+};
 
 // Gildas de chef que no se pueden hacer en casa: solo para contarlas
 const CURIOSIDADES = [
@@ -302,13 +353,14 @@ const LLEVA = {
   guerrero: 'tost guin anch acei cerv', dejorge: 'acei guin anch aove pal', bocata: 'panc acei alca toma anch guin aove',
   danixxl: 'vent cebb guin acei anch laur aove pal', danilubina: 'lubi acei toms ajoe guin lima alba aove pal', gabriela: 'acei guin atun wasa aove pal',
   bastard: 'meji anch guin acei mayo pimd ajo aove pal', inma: 'pim acei anch aove pal', langostino: 'acei pim lang guin mozz aove pal',
+  almendra: 'acei boq guin alm aove pal', rollitocesta: 'acei boq guin aove pal', cocagilda: 'coca guin anch acei aove', cocamatri: 'coca boq anch guin aove',
 };
 
 // Dificultad. 1: escurrir y pinchar. 2: hay que cortar, enrollar o hacer una salsa. 3: cocinar, varias elaboraciones o pescado crudo
 const NIVEL = ['', 'Muy sencilla', 'Nivel medio', 'Compleja'];
 const DIFICULTAD = {
-  clasica: 1, boqueron: 1, matrimonio: 1, mojama: 1, vegetal: 1, pimiento: 1, cebolleta: 1, pan: 1, trucha: 1, dejorge: 1, inma: 1,
-  bonito: 2, indurain: 2, queso: 2, pepinillo: 2, rollito: 2, cenador: 2, sinpalillo: 2, atrio: 2, subijana: 2, bocata: 2, bastard: 2, langostino: 2,
+  clasica: 1, boqueron: 1, matrimonio: 1, mojama: 1, vegetal: 1, pimiento: 1, cebolleta: 1, pan: 1, trucha: 1, dejorge: 1, inma: 1, almendra: 1, cocagilda: 1, cocamatri: 1,
+  bonito: 2, indurain: 2, queso: 2, pepinillo: 2, rollito: 2, cenador: 2, sinpalillo: 2, atrio: 2, subijana: 2, bocata: 2, bastard: 2, langostino: 2, rollitocesta: 2,
   berasategui: 3, potxolo: 3, mygilda: 3, guerrero: 3, danixxl: 3, danilubina: 3, gabriela: 3,
 };
 // Letra del dibujo → ingrediente (para las gildas inventadas)
@@ -500,7 +552,9 @@ const TRUCOS = [
   { ok: 0, t: 'Sin cubiertos', s: 'La gilda se coge del palillo.', d: 'opapo', e: '🍴' },
   { ok: 1, t: 'De un solo bocado', s: 'Sal, ácido, aceite y aceituna a la vez.', im: 'u11b', e: '😋' },
   { ok: 0, t: 'Anchoa sin limón', s: 'La tapa. Mejor pepinillo o piña. Truco de Jesús Sánchez (★★★).', d: 'na', e: '🍋' },
-  { ok: 0, t: 'No ahorres en anchoa', s: 'Es lo que más se nota. Mejor menos y buena.', im: 'g_anchoa', e: '💶' },
+  { ok: 1, t: 'Que mande la anchoa', s: 'Es lo que más se nota. Por eso en tu cesta va una de las grandes.', im: 'g_anchoa', e: '⭐', c: 1 },
+  { ok: 1, t: 'Boquerones, los primeros', s: 'Son lo que antes caduca. Siempre en la nevera.', im: 'g_boquerones', e: '📅', c: 1 },
+  { ok: 0, t: 'No tires ese aceite', s: 'El de la lata de anchoas sabe a gloria. Moja la coca en él.', im: 'g_aurora', e: '🗑️', c: 1 },
 ];
 
 // Para "Inventa la tuya"

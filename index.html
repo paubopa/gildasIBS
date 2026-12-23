@@ -136,13 +136,25 @@ summary { cursor:pointer; }
 .tile.insta { grid-column:span 2; min-height:0; flex-direction:row; justify-content:flex-start; align-items:center; gap:14px; }
 .paso { display:grid; grid-template-columns:58px 1fr; gap:14px; align-items:center; } .pic { width:58px; height:58px; border-radius:14px; background:#eef4ff; padding:11px; } .pic img { width:58px; height:58px; margin:-11px; border-radius:13px; display:block; }
 .small { font-size:.85rem; color:var(--gris); }
+/* tu cesta */
+.tile.cesta { grid-column:span 2; background:#f3f7e6; border-color:#cfdcab; gap:10px; min-height:0; } .fila { display:flex; justify-content:space-between; align-items:flex-end; gap:6px; } .fila img { height:58px; max-width:15%; object-fit:contain; filter:drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.pill.ces { background:#dcebb8; color:#3d5510; } .ste { color:#c98a00; font-size:.85rem; letter-spacing:1px; white-space:nowrap; } .pick small.ste { color:#c98a00; font-size:.95rem; }
+.fces { width:100%; height:40px; margin-top:8px; border:1px solid var(--linea); border-radius:14px; background:#fff; font:600 .88rem Inter, sans-serif; color:#222; cursor:pointer; } .fces.on { background:var(--oliva); border-color:var(--oliva); color:#fff; }
+.falta { border-top:1px solid var(--linea); padding-top:8px; margin:10px 0 0; }
+.nota { display:flex; align-items:center; justify-content:space-between; margin-top:14px; background:#fff; border:1px solid var(--linea); border-radius:16px; padding:6px 8px 6px 14px; font-size:.95rem; } .nota > div { white-space:nowrap; flex:none; } .nota button { border:0; background:none; font-size:1.6rem; line-height:1; width:34px; height:44px; padding:0; color:#d8d4c4; cursor:pointer; } .nota button.on { color:#e0a100; }
+a.pick { display:block; text-align:center; } .fm { display:grid; grid-template-columns:92px minmax(0, 1fr) auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--linea); font-size:.92rem; line-height:1.2; } .fm:last-child { border:0; } .fm .draw { height:46px; }
+.mm { display:flex; align-items:center; gap:4px; } .mm button { width:40px; height:40px; border-radius:50%; border:1px solid var(--linea); background:#fff; font-size:1.3rem; line-height:1; color:var(--verde); cursor:pointer; padding:0; } .mm button:disabled { opacity:.3; } .mm i { font-style:normal; font-weight:700; width:26px; text-align:center; }
+.saca { background:var(--verde); color:#fff; border-radius:18px; padding:14px 16px; } .saca > div b { font:600 1.9rem Fraunces, serif; } .saca small { display:block; color:#dfe6c9; } .saca ul { list-style:none; padding:0; margin:10px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:8px; } .saca li { display:flex; align-items:center; gap:6px; font-size:.95rem; } .saca li i { width:38px; height:38px; background:#fff; border-radius:10px; padding:4px; flex:none; }
+.mas { display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:center; padding:8px 0; border-bottom:1px solid var(--linea); font-size:.92rem; } .mas:last-child { border:0; } .mas i { width:44px; height:44px; } .mas a { text-decoration:underline; }
+.simg.cc { background:#fff; } .simg.cc > img { object-fit:contain; padding:22px; } .rec.coc { grid-template-columns:120px 1fr; } .rec.coc .draw { height:56px; }
+.piezas button.ces { border:2px solid var(--oliva); background:#f8fbef; } .lces { color:#4d6a12; }
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script src="dibujos.js?v=9"></script>
-<script src="gilda_draw.js?v=9"></script>
-<script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="dibujos.js?v=10"></script>
+<script src="gilda_draw.js?v=10"></script>
+<script src="data.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

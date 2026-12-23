@@ -1,6 +1,7 @@
 // Librería de dibujo de gildas. Las piezas están en dibujos.js (window.DIB)
 (function () {
 const D = window.DIB, U = {};
+D[6] = D.R;   // rollito con aceituna sin relleno: el mismo dibujo con una aceituna hueca en el centro
 // Cada imagen se convierte en un enlace interno una sola vez, para no repetirla en cada dibujo
 function src(k) {
   if (U[k]) return U[k];
@@ -21,6 +22,7 @@ const medio = k => ANCHO[k] ? 0 : (D[k][6] + D[k][4]) / 2 * esc(k);
 function item(k, x) {
   if (k === 'x') return `<rect x="${x - 11}" y="-13" width="22" height="26" rx="5" fill="#fff" stroke="#6f8f2f" stroke-width=".8" stroke-dasharray="2.5 1.8"/>
     <text x="${x}" y="4.5" text-anchor="middle" font-family="Fraunces, serif" font-size="12" fill="#6f8f2f">?</text>`;
+  if (k === '6') return im('R', x - medio(k), 0) + im('_aol', x, 0, 1.3);
   return im(k === 'r' ? 'r_' : k, x - medio(k), 0, esc(k));   // la rellena, un poco girada para que se vea el relleno
 }
 function stick(x1) {
@@ -73,6 +75,12 @@ const CAPAS = {
     () => im('_anl', 74, 1, .98, -2),
     () => rep([[42, -1], [62, -4], [83, 1], [103, -3]], ([x, y], i) => im('_aol', x, y, 1.65, i * 30)),
   ],
+  coca: [
+    () => im('_tos', 72, 0),
+    () => im('b', 44, 1, .82, 62) + im('b', 62, 1, .82, 62),
+    () => im('_anl', 97, 0, .5, 4) + im('_anl', 96, 6, .46, -3),
+    () => rep([[36, -8], [53, 9], [71, -7], [80, 5], [92, -8], [109, 8], [117, -4]], ([x, y], i) => im('_agu', x, y, .85, i * 25)),
+  ],
   bocata: [
     () => im('_pbo', 72, 12),
     () => im('_pic', 72, 9, .97),
@@ -82,7 +90,7 @@ const CAPAS = {
     () => im('_pta', 72, -7),
   ],
 };
-const VB = { pepinillo: '4 -28 136 56', gordal: '0 -40 144 72', plato: '6 -29 132 62', tosta: '10 -26 124 52', bocata: '8 -34 128 62' };
+const VB = { pepinillo: '4 -28 136 56', gordal: '0 -40 144 72', plato: '6 -29 132 62', tosta: '10 -26 124 52', coca: '10 -26 124 52', bocata: '8 -34 128 62' };
 window.capasSVG = (tipo, n) => `<svg viewBox="${VB[tipo]}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible">${CAPAS[tipo].slice(0, n).map(f => f()).join('')}</svg>`;
 window.gildaSVG = gilda;
 // Un dibujo suelto: letra de pieza o nombre de ingrediente
